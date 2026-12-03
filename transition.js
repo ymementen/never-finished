@@ -223,4 +223,70 @@
 
   // Terug met de terugknop (pagina uit het geheugen): geen zwart scherm laten staan
   addEventListener('pageshow', e => { if (e.persisted) { cleanup(); dropCover(); } });
+
+  /* ── Letters en afbeeldingen zachtjes laten bewegen onder de cursor ── */
+  function initCursorWiggle() {
+    if (reduce.matches) return;
+
+    const objects = 'img, svg, video, canvas, iframe, button, input, select, textarea, [role="img"]';
+    const style = document.createElement('style');
+    style.textContent = '.cursor-wiggle-letter,.cursor-wiggle-object{transition:translate 180ms cubic-bezier(.2,.8,.2,1),rotate 180ms cubic-bezier(.2,.8,.2,1)}.cursor-wiggle-active{translate:var(--wiggle-x,0px) var(--wiggle-y,0px);rotate:var(--wiggle-rotate,0deg)}';
+    (document.head || root).appendChild(style);
+
+    const blocked = 'script,style,noscript,textarea,input,select,option,[contenteditable],[aria-hidden="true"]';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest(blocked) || parent.namespaceURI === 'http://www.w3.org/2000/svg') return NodeFilter.FILTER_REJECT;
+        return /^\\s+$/.test(node.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+    const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+    for (const node of textNodes) {
+      const text = node.nodeValue;
+      const parts = segmenter ? [...segmenter.segment(text)].map(part => part.segment) : Array.from(text);
+      const fragment = document.createDocumentFragment();
+      for (const part of parts) {
+        if (/^\\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
+        else {
+          const letter = document.createElement('span');
+          letter.className = 'cursor-wiggle-letter';
+          letter.textContent = part;
+          fragment.appendChild(letter);
+        }
+      }
+      node.parentNode.replaceChild(fragment, node);
+    }
+
+    document.querySelectorAll(objects).forEach(el => el.classList.add('cursor-wiggle-object'));
+    let active = null;
+    const clearActive = () => {
+      if (!active) return;
+      active.classList.remove('cursor-wiggle-active');
+      active.style.removeProperty('--wiggle-x');
+      active.style.removeProperty('--wiggle-y');
+      active.style.removeProperty('--wiggle-rotate');
+      active = null;
+    };
+
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || reduce.matches) { clearActive(); return; }
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      const target = hit && hit.closest('.cursor-wiggle-letter,.cursor-wiggle-object');
+      if (target === active) return;
+      clearActive();
+      if (!target) return;
+      active = target;
+      active.style.setProperty('--wiggle-x', `${(Math.random() * 4 - 2).toFixed(1)}px`);
+      active.style.setProperty('--wiggle-y', `${(Math.random() * 4 - 2).toFixed(1)}px`);
+      active.style.setProperty('--wiggle-rotate', `${(Math.random() * 5 - 2.5).toFixed(1)}deg`);
+      active.classList.add('cursor-wiggle-active');
+    });
+    document.addEventListener('pointerout', e => { if (!e.relatedTarget) clearActive(); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCursorWiggle);
+  else initCursorWiggle();
 })();
