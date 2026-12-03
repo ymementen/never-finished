@@ -238,7 +238,7 @@
       acceptNode(node) {
         const parent = node.parentElement;
         if (!parent || parent.closest(blocked) || parent.namespaceURI === 'http://www.w3.org/2000/svg') return NodeFilter.FILTER_REJECT;
-        return /^\\s+$/.test(node.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        return /^\s+$/.test(node.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
       }
     });
     const textNodes = [];
@@ -249,7 +249,7 @@
       const parts = segmenter ? [...segmenter.segment(text)].map(part => part.segment) : Array.from(text);
       const fragment = document.createDocumentFragment();
       for (const part of parts) {
-        if (/^\\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
+        if (/^\s+$/.test(part)) fragment.appendChild(document.createTextNode(part));
         else {
           const letter = document.createElement('span');
           letter.className = 'cursor-wiggle-letter';
