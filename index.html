@@ -129,7 +129,14 @@
     width: 1.3em;
     height: 1.3em;
     margin-top: -.65em;
-    pointer-events: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .wheel:focus-visible {
+    outline: 3px solid var(--magenta);
+    outline-offset: 4px;
   }
   .wheel img {
     display: block;
@@ -137,6 +144,8 @@
     height: 100%;
     animation: spin 2.4s linear infinite;
   }
+  .wheel:hover img { animation: spin .6s linear infinite; }
+  .wheel:active img { animation-duration: .2s; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .hover-glyph { position: relative; }
   .hover-glyph:hover { animation: glyph-nudge .18s ease-in-out infinite alternate; }
@@ -160,7 +169,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wheel img { animation: none; }
+    .wheel img, .wheel:hover img, .wheel:active img { animation: none; }
     .hover-glyph:hover, .hover-object:hover { animation: none; }
     .skid-canvas { display: none; }
     .skid-menu { opacity: 0; }
@@ -195,7 +204,7 @@
     <h1 class="title" aria-label="Ugly, weird cars of the week">
       <span class="line" aria-hidden="true">UGLY// WEIRD</span>
       <span class="line" aria-hidden="true">CARS</span>
-      <span class="line line--last" aria-hidden="true"><span class="wheel"><img src="wheel.png" alt=""></span>f the week</span>
+      <span class="line line--last" aria-hidden="true"><button class="wheel" type="button" aria-label="Spin the wheel faster"><img src="wheel.png" alt=""></button>f the week</span>
     </h1>
   </section>
 
@@ -264,7 +273,9 @@
       node.replaceWith(fragment);
     });
 
-    document.querySelectorAll('button, img').forEach(object => object.classList.add('hover-object'));
+    document.querySelectorAll('button, img').forEach(object => {
+      if (!object.closest('.wheel')) object.classList.add('hover-object');
+    });
   }
 
   const T_BURN = 300, T_HEAD = 340, T_TAIL_AT = 480, T_TAIL = 330, STAGGER = 14;
