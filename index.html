@@ -98,17 +98,9 @@
     font-size: clamp(18px, 3.6vw, 54px);
     line-height: 1;
     padding: 6px 0;
-    display: inline-block;
-    transition: color 160ms ease, transform 180ms cubic-bezier(.2, .8, .2, 1);
   }
-  .skid-menu a:hover {
-    color: var(--magenta, #f0f);
-    transform: translate(2px, -3px) rotate(-4deg);
-  }
+  .skid-menu a:hover { color: var(--magenta, #f0f); }
   .skid-menu a:focus-visible { outline: 3px solid var(--magenta, #f0f); outline-offset: 4px; }
-  .skid-burger .skid-bar { transition: transform 180ms ease; }
-  .skid-burger:hover .skid-bar:nth-child(odd) { transform: translateX(4px) rotate(-1deg); }
-  .skid-burger:hover .skid-bar:nth-child(even) { transform: translateX(-3px) rotate(1deg); }
 
   .hero {
     position: relative;
@@ -126,18 +118,13 @@
     white-space: nowrap;
     font-size: 14vw;
   }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .line { transition: transform 180ms cubic-bezier(.2, .8, .2, 1); }
+    .line:hover { transform: translate(4px, -2px) skewX(-1deg); }
+  }
   .line--last {
     position: relative;
     padding-left: 1.38em;
-  }
-  .hover-letter {
-    display: inline-block;
-    transform-origin: 50% 85%;
-    transition: color 160ms ease, transform 180ms cubic-bezier(.2, .8, .2, 1);
-  }
-  .hover-letter:hover {
-    color: var(--magenta);
-    transform: translateY(-.1em) rotate(-5deg);
   }
   .wheel {
     position: absolute;
@@ -147,10 +134,7 @@
     height: 1.3em;
     margin-top: -.65em;
     pointer-events: none;
-    transform-origin: center;
-    transition: transform 180ms ease;
   }
-  .line--last:hover .wheel { transform: translateY(-.08em) rotate(-8deg) scale(1.04); }
   .wheel img {
     display: block;
     width: 100%;
@@ -161,7 +145,7 @@
 
   .intro { padding: 5vw var(--pad) 45vh; }
   .tag { margin: 0; line-height: 1.09; letter-spacing: -.015em; color: var(--green); }
-  .tag > span {
+  .tag span {
     display: block;
     width: max-content;
     white-space: nowrap;
@@ -176,8 +160,6 @@
     .skid-menu { opacity: 0; }
     .skid-top.is-open .skid-menu { opacity: 1; -webkit-mask-image: none; mask-image: none; }
     .skid-top.is-open .skid-bar { opacity: 0; }
-    .hover-letter, .skid-menu a, .wheel, .skid-bar { transition: none; }
-    .hover-letter:hover, .skid-menu a:hover, .line--last:hover .wheel, .skid-burger:hover .skid-bar { transform: none; }
   }
 </style>
 </head>
@@ -229,29 +211,6 @@
   const lines  = [...title.querySelectorAll('.line')];
   const tags   = [...document.querySelectorAll('.tag span')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-
-  function wrapLetters() {
-    const targets = document.querySelectorAll('.line, .tag span, .skid-menu a');
-    for (const target of targets) {
-      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
-      const textNodes = [];
-      while (walker.nextNode()) textNodes.push(walker.currentNode);
-      for (const node of textNodes) {
-        const fragment = document.createDocumentFragment();
-        for (const character of node.data) {
-          if (/\s/.test(character)) {
-            fragment.append(character);
-          } else {
-            const letter = document.createElement('span');
-            letter.className = 'hover-letter';
-            letter.textContent = character;
-            fragment.append(letter);
-          }
-        }
-        node.replaceWith(fragment);
-      }
-    }
-  }
 
   const clamp  = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -487,7 +446,6 @@
     }
   });
 
-  wrapLetters();
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   let rt = 0;
