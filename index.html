@@ -138,10 +138,19 @@
     animation: spin 2.4s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .hover-glyph { position: relative; }
+  .hover-glyph:hover { animation: glyph-nudge .18s ease-in-out infinite alternate; }
+  .hover-object:hover { animation: object-nudge .24s ease-in-out infinite alternate; }
+  @keyframes glyph-nudge {
+    to { top: -2px; left: 1px; }
+  }
+  @keyframes object-nudge {
+    to { translate: 1px -2px; }
+  }
 
   .intro { padding: 5vw var(--pad) 45vh; }
   .tag { margin: 0; line-height: 1.09; letter-spacing: -.015em; color: var(--green); }
-  .tag span {
+  .tag > span {
     display: block;
     width: max-content;
     white-space: nowrap;
@@ -152,6 +161,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .wheel img { animation: none; }
+    .hover-glyph:hover, .hover-object:hover { animation: none; }
     .skid-canvas { display: none; }
     .skid-menu { opacity: 0; }
     .skid-top.is-open .skid-menu { opacity: 1; -webkit-mask-image: none; mask-image: none; }
@@ -229,6 +239,32 @@
     fitTo(lines[2], full);
     tags.forEach(t => fitTo(t, full));
     root.style.setProperty('--title-w', full + 'px');
+  }
+
+  function addHoverMovement() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeValue.trim() && !node.parentElement.closest('script, style')) textNodes.push(node);
+    }
+
+    textNodes.forEach(node => {
+      const fragment = document.createDocumentFragment();
+      for (const character of node.nodeValue) {
+        if (/\s/.test(character)) {
+          fragment.append(document.createTextNode(character));
+        } else {
+          const glyph = document.createElement('span');
+          glyph.className = 'hover-glyph';
+          glyph.textContent = character;
+          fragment.append(glyph);
+        }
+      }
+      node.replaceWith(fragment);
+    });
+
+    document.querySelectorAll('button, img').forEach(object => object.classList.add('hover-object'));
   }
 
   const T_BURN = 300, T_HEAD = 340, T_TAIL_AT = 480, T_TAIL = 330, STAGGER = 14;
@@ -442,6 +478,7 @@
     }
   });
 
+  addHoverMovement();
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   let rt = 0;
