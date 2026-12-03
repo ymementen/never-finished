@@ -25,6 +25,8 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
+    width: 100%;
+    min-height: 100vh;
     background: var(--ink);
     color: var(--magenta);
     font-family: var(--font);
@@ -96,7 +98,7 @@
     font-weight: 800;
     color: var(--magenta);
     text-decoration: none;
-    font-size: clamp(18px, 3.6vw, 54px);
+    font-size: clamp(20px, 3.8vw, 56px);
     line-height: 1;
     padding: 6px 0;
   }
@@ -105,6 +107,7 @@
 
   .car-hero {
     position: relative;
+    width: 100%;
     min-height: 100vh;
     padding: var(--head) var(--pad) 0;
     display: flex;
@@ -115,28 +118,30 @@
   .car-title {
     margin: 0;
     color: var(--magenta);
-    font-size: clamp(64px, 13.5vw, 195px);
-    line-height: 0.86;
+    font-size: 14vw;
+    line-height: 0.84;
     letter-spacing: -0.02em;
     white-space: nowrap;
+    width: 100%;
     position: relative;
     z-index: 5;
   }
 
   .car-stage {
     position: relative;
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr 1.15fr;
     align-items: center;
-    gap: 2vw;
-    margin-top: 2vh;
-    margin-bottom: 4vh;
+    gap: 2.5vw;
+    margin-top: 3vh;
+    margin-bottom: 3vh;
   }
 
   .car-meta {
     color: var(--magenta);
-    font-size: clamp(22px, 2.7vw, 42px);
-    line-height: 1.05;
+    font-size: 4.2vw;
+    line-height: 1.06;
     letter-spacing: -0.015em;
     position: relative;
     z-index: 6;
@@ -147,6 +152,7 @@
 
   .car-photo-wrap {
     position: relative;
+    width: 100%;
     z-index: 2;
   }
   .car-photo-wrap img {
@@ -157,9 +163,11 @@
   }
 
   .car-carousel {
-    width: 100%;
+    width: 100vw;
+    margin-left: calc(var(--pad) * -1);
+    margin-right: calc(var(--pad) * -1);
     overflow: hidden;
-    padding: 1.5vh 0 3vh;
+    padding: 2vh 0 3.5vh;
     position: relative;
     z-index: 5;
   }
@@ -172,14 +180,18 @@
   .car-carousel-group {
     display: flex;
     align-items: center;
-    gap: clamp(32px, 5vw, 80px);
-    padding-right: clamp(32px, 5vw, 80px);
+    justify-content: space-around;
+    min-width: 100vw;
+    gap: 5vw;
+    padding-right: 5vw;
     color: var(--green);
   }
   .car-icon {
     display: block;
-    width: clamp(42px, 5.2vw, 76px);
-    height: clamp(42px, 5.2vw, 76px);
+    width: 6.5vw;
+    height: 6.5vw;
+    min-width: 56px;
+    min-height: 56px;
     flex: 0 0 auto;
   }
   @keyframes carousel-scroll {
@@ -188,13 +200,15 @@
   }
 
   .car-scroll-section {
+    width: 100%;
     padding: 8vh var(--pad) 16vh;
   }
   .car-glamour-row {
+    width: 100%;
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     align-items: center;
-    gap: 2.5vw;
+    gap: 3vw;
   }
   .car-lash-wrap {
     position: relative;
@@ -211,13 +225,13 @@
     right: 6%;
     bottom: 2%;
     color: var(--green);
-    font-size: clamp(14px, 1.4vw, 22px);
+    font-size: 2.2vw;
     line-height: 1;
     pointer-events: none;
   }
   .car-glamour-copy {
     color: var(--magenta);
-    font-size: clamp(24px, 3vw, 46px);
+    font-size: 4.5vw;
     line-height: 1.08;
     letter-spacing: -0.015em;
   }
@@ -284,38 +298,48 @@
     <div class="car-carousel" aria-hidden="true">
       <div class="car-carousel-track">
         <div class="car-carousel-group">
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <rect x="24" y="34" width="16" height="24" rx="2"/>
-            <path d="M26 34 L28 14 L36 14 L38 34 Z"/>
-            <rect x="29" y="8" width="6" height="6" rx="1"/>
+          <!-- Lippenstift met schuine stift, ring en dop -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <rect x="24" y="42" width="32" height="30" rx="3"/>
+            <rect x="22" y="36" width="36" height="6" rx="2"/>
+            <path d="M29 36 L29 18 L47 10 L51 18 L51 36 Z"/>
           </svg>
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <path d="M8 34 C16 22, 26 20, 32 25 C38 20, 48 22, 56 34 C46 31, 38 31, 32 33 C26 31, 18 31, 8 34 Z"/>
-            <path d="M10 36 C19 46, 45 46, 54 36 C44 40, 38 39, 32 37 C26 39, 20 40, 10 36 Z"/>
+          <!-- Lippen met boven- en onderlip en mondlijn -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <path d="M8 41 C17 35, 25 27, 34 29 C37 30, 39 32, 40 32 C41 32, 43 30, 46 29 C55 27, 63 35, 72 41 C60 40, 49 41, 40 41 C31 41, 20 40, 8 41 Z"/>
+            <path d="M9 43 C20 55, 30 58, 40 58 C50 58, 60 55, 71 43 C58 44, 49 44, 40 44 C31 44, 22 44, 9 43 Z"/>
+            <path d="M12 41.5 C24 42.5, 33 41, 40 42.2 C47 41, 56 42.5, 68 41.5" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <polygon points="32,6 39,23 58,24 43,36 48,54 32,44 16,54 21,36 6,24 25,23"/>
+          <!-- Ster -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <polygon points="40,8 49,29 72,31 54,46 60,68 40,56 20,68 26,46 8,31 31,29"/>
           </svg>
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <path d="M32 54 C32 54, 8 38, 8 21 C8 13, 14 8, 22 8 C27 8, 30 11, 32 15 C34 11, 37 8, 42 8 C50 8, 56 13, 56 21 C56 38, 32 54, 32 54 Z"/>
+          <!-- Hart -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <path d="M40 68 C40 68, 10 48, 10 26 C10 16, 18 10, 27 10 C33 10, 37 14, 40 19 C43 14, 47 10, 53 10 C62 10, 70 16, 70 26 C70 48, 40 68, 40 68 Z"/>
           </svg>
         </div>
 
         <div class="car-carousel-group">
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <rect x="24" y="34" width="16" height="24" rx="2"/>
-            <path d="M26 34 L28 14 L36 14 L38 34 Z"/>
-            <rect x="29" y="8" width="6" height="6" rx="1"/>
+          <!-- Lippenstift met schuine stift, ring en dop -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <rect x="24" y="42" width="32" height="30" rx="3"/>
+            <rect x="22" y="36" width="36" height="6" rx="2"/>
+            <path d="M29 36 L29 18 L47 10 L51 18 L51 36 Z"/>
           </svg>
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <path d="M8 34 C16 22, 26 20, 32 25 C38 20, 48 22, 56 34 C46 31, 38 31, 32 33 C26 31, 18 31, 8 34 Z"/>
-            <path d="M10 36 C19 46, 45 46, 54 36 C44 40, 38 39, 32 37 C26 39, 20 40, 10 36 Z"/>
+          <!-- Lippen met boven- en onderlip en mondlijn -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <path d="M8 41 C17 35, 25 27, 34 29 C37 30, 39 32, 40 32 C41 32, 43 30, 46 29 C55 27, 63 35, 72 41 C60 40, 49 41, 40 41 C31 41, 20 40, 8 41 Z"/>
+            <path d="M9 43 C20 55, 30 58, 40 58 C50 58, 60 55, 71 43 C58 44, 49 44, 40 44 C31 44, 22 44, 9 43 Z"/>
+            <path d="M12 41.5 C24 42.5, 33 41, 40 42.2 C47 41, 56 42.5, 68 41.5" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <polygon points="32,6 39,23 58,24 43,36 48,54 32,44 16,54 21,36 6,24 25,23"/>
+          <!-- Ster -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <polygon points="40,8 49,29 72,31 54,46 60,68 40,56 20,68 26,46 8,31 31,29"/>
           </svg>
-          <svg class="car-icon" viewBox="0 0 64 64" fill="currentColor">
-            <path d="M32 54 C32 54, 8 38, 8 21 C8 13, 14 8, 22 8 C27 8, 30 11, 32 15 C34 11, 37 8, 42 8 C50 8, 56 13, 56 21 C56 38, 32 54, 32 54 Z"/>
+          <!-- Hart -->
+          <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
+            <path d="M40 68 C40 68, 10 48, 10 26 C10 16, 18 10, 27 10 C33 10, 37 14, 40 19 C43 14, 47 10, 53 10 C62 10, 70 16, 70 26 C70 48, 40 68, 40 68 Z"/>
           </svg>
         </div>
       </div>
@@ -351,10 +375,24 @@
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const rng    = seed => () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 
-  function fitMenuWidth() {
+  function fitTo(el, target, maxFs) {
+    el.style.fontSize = '100px';
+    const w = el.getBoundingClientRect().width;
+    if (!w) return 100;
+    let fs = 100 * target / w;
+    if (maxFs) fs = Math.min(fs, maxFs);
+    el.style.fontSize = fs + 'px';
+    return fs;
+  }
+
+  function fitLayout() {
     const vw = root.clientWidth;
     const pad = parseFloat(getComputedStyle(burger).left);
     const full = vw - 2 * pad;
+    const titleEl = document.querySelector('.car-title');
+    if (titleEl) fitTo(titleEl, full);
+    document.querySelectorAll('.car-meta p').forEach(p => fitTo(p, full * 0.44, vw * 0.045));
+    document.querySelectorAll('.car-glamour-copy p').forEach(p => fitTo(p, full * 0.46, vw * 0.048));
     root.style.setProperty('--title-w', full + 'px');
   }
 
@@ -363,7 +401,7 @@
     const textNodes = [];
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (node.nodeValue.trim() && !node.parentElement.closest('script, style')) textNodes.push(node);
+      if (node.nodeValue.trim() && !node.parentElement.closest('script, style, svg')) textNodes.push(node);
     }
 
     textNodes.forEach(node => {
@@ -401,206 +439,4 @@
 
     const R = rng(7000 + i * 131);
     const step = 1.5;
-    const n = Math.ceil((X1 - x0) / step);
-    const A = H * 0.085;
-    const phi = i * 0.55;
-    const ph = [R() * 6.283, R() * 6.283, R() * 6.283];
-    const pts = [];
-    for (let k = 0; k <= n; k++) {
-      const x = x0 + k * step;
-      const u = clamp((x - xP) / (X1 - xP));
-      const y = ys[i] + A * Math.sin(u * Math.PI * 2.4 + phi) * smooth(0, .3, u) + (i - 1) * pitch * .85 * u;
-      let th = bh * PATCH;
-      if (x > xP) {
-        const m = PATCH - .5 * smooth(0, .5, u) - .5 * smooth(.5, 1, u);
-        th = bh * m * (1 + .16 * Math.sin(x * .043 + ph[0]) + .1 * Math.sin(x * .11 + ph[1]));
-      }
-      const rough = smooth(xP, xP + 60, x);
-      const eT = ((R() - .5) * .28 * bh + Math.sin(x * .9 + ph[2]) * .05 * bh) * rough;
-      const eB = (R() - .5) * .28 * bh * rough;
-      pts.push({ x, y, th, u, yt: y - th / 2 + eT, yb: y + th / 2 + eB });
-    }
-
-    g.fillStyle = '#ff00ff';
-    g.beginPath();
-    g.moveTo(pts[0].x, pts[0].yt);
-    for (const p of pts) g.lineTo(p.x, p.yt);
-    for (let k = pts.length - 1; k >= 0; k--) g.lineTo(pts[k].x, pts[k].yb);
-    g.closePath();
-    g.fill();
-
-    g.globalCompositeOperation = 'destination-out';
-    const kMin = Math.ceil((xP + 12 - x0) / step);
-    const dens = i === 1 ? 1.5 : 1;
-    for (let s = 0; s < 36 * dens; s++) {
-      const k0 = kMin + Math.floor(R() * (n - kMin));
-      const len = Math.floor((40 + R() * 260) / step);
-      const off = (R() - .5) * .8;
-      g.strokeStyle = `rgba(0,0,0,${(.35 + R() * .5).toFixed(2)})`;
-      g.lineWidth = .5 + R() * .9;
-      g.beginPath();
-      for (let k = k0; k <= Math.min(n, k0 + len); k++) {
-        const p = pts[k];
-        if (k === k0) g.moveTo(p.x, p.y + off * p.th);
-        else g.lineTo(p.x, p.y + off * p.th);
-      }
-      g.stroke();
-    }
-    return c;
-  }
-
-  function bake() {
-    const hr = header.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = hr.width, H = hr.height;
-    cv.width = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
-    const rects = bars.map(b => b.getBoundingClientRect());
-    const x0 = rects[0].left - hr.left;
-    const bw = rects[0].width;
-    const bh = rects[0].height;
-    const ys = rects.map(r => r.top - hr.top + r.height / 2);
-    const pitch = ys[1] - ys[0];
-    const xP = x0 + bw;
-    const X1 = W + 70;
-    const geo = { W, H, dpr, x0, bw, bh, ys, pitch, xP, X1 };
-    G = { ...geo, tex: ys.map((_, i) => bakeTrack(i, geo)) };
-  }
-
-  function stateAt(i, time) {
-    const { x0, xP, X1 } = G;
-    const lt = time - i * STAGGER;
-    const pb = clamp(lt / T_BURN);
-    const ph = clamp((lt - T_BURN) / T_HEAD);
-    const pt = clamp((lt - T_TAIL_AT) / T_TAIL);
-    const creep = 9 * pb * (1 - ph) * (.5 + .5 * Math.sin(lt / 21));
-    const head = xP + creep + (X1 + 20 - xP) * Math.pow(ph, 2.2);
-    const tail = Math.min(x0 + (X1 + 30 - x0) * Math.pow(pt, 1.8), head);
-    const s = 1 / PATCH + (1 - 1 / PATCH) * (1 - Math.pow(1 - pb, 2));
-    const env = smooth(0, .12, pb) * (1 - smooth(0, .35, ph));
-    return { head, tail, s, env };
-  }
-
-  let puffs = [], openStart = 0;
-  function makeSmoke() {
-    const R = rng(4242);
-    puffs = [];
-    for (let k = 0; k < 24; k++) {
-      puffs.push({
-        born: R() * (T_BURN + 150),
-        x: G.xP - G.bw * .35 + R() * G.bw * .7,
-        y: G.ys[1] + (R() - .5) * G.pitch * 2,
-        vx: (R() - .05) * .07,
-        vy: -(.015 + R() * .045),
-        r0: 8 + R() * 10,
-        gr: .02 + R() * .035,
-        life: 450 + R() * 400,
-        a: .09 + R() * .10
-      });
-    }
-  }
-  function drawSmoke(now) {
-    const t = now - openStart;
-    for (const p of puffs) {
-      const age = t - p.born;
-      if (age < 0 || age > p.life) continue;
-      const a = p.a * (1 - age / p.life) * Math.min(1, age / 90);
-      const r = p.r0 + p.gr * age;
-      const x = p.x + p.vx * age, y = p.y + p.vy * age;
-      const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(255,0,255,${a.toFixed(3)})`);
-      gr.addColorStop(1, 'rgba(255,0,255,0)');
-      ctx.fillStyle = gr;
-      ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-  }
-
-  let time = 0, dir = 0, last = 0, raf = 0, isOpen = false, skidding = false;
-  function render(now) {
-    const { W, H, dpr, ys, tex, x0 } = G;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    if (dir > 0) drawSmoke(now);
-    let tailMin = Infinity;
-    for (let i = 0; i < 3; i++) {
-      const st = stateAt(i, time);
-      tailMin = Math.min(tailMin, st.tail);
-      const hd = Math.min(st.head, W), tl = Math.min(st.tail, W);
-      if (hd - tl < .5) continue;
-      const jx = (Math.random() - .5) * 2 * 2.4 * st.env;
-      const jy = (Math.random() - .5) * 2 * .9 * st.env;
-      ctx.save();
-      ctx.translate(jx, ys[i] + jy);
-      ctx.scale(1, st.s);
-      ctx.translate(0, -ys[i]);
-      ctx.drawImage(tex[i], tl * dpr, 0, (hd - tl) * dpr, cv.height, tl, 0, hd - tl, H);
-      ctx.restore();
-    }
-    menu.style.setProperty('--rx', Math.max(0, tailMin - x0) + 'px');
-  }
-
-  function loop(now) {
-    const dt = Math.min(48, now - last);
-    last = now;
-    time = clamp(time + dir * dt * (dir > 0 ? 1 : 1.4), 0, TOTAL);
-    if (time > 0 && !skidding) { skidding = true; burger.classList.add('is-skidding'); }
-    render(now);
-    const smoking = dir > 0 && now - openStart < SMOKE_END;
-    if ((dir > 0 && (time < TOTAL || smoking)) || (dir < 0 && time > 0)) {
-      raf = requestAnimationFrame(loop);
-      return;
-    }
-    raf = 0;
-    if (time <= 0) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      burger.classList.remove('is-skidding');
-      skidding = false;
-      menu.style.setProperty('--rx', '0px');
-    }
-  }
-
-  function toggle() {
-    isOpen = !isOpen;
-    burger.setAttribute('aria-expanded', String(isOpen));
-    header.classList.toggle('is-open', isOpen);
-    menu.inert = !isOpen;
-    if (reduce.matches) return;
-    if (!G) bake();
-    dir = isOpen ? 1 : -1;
-    if (isOpen) { openStart = performance.now(); makeSmoke(); }
-    else puffs = [];
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
-  }
-
-  burger.addEventListener('click', toggle);
-  menu.addEventListener('click', e => {
-    if (e.target.closest('a.tire-transition')) return;
-    if (e.target.closest('a')) toggle();
-  });
-  document.addEventListener('click', e => { if (isOpen && !header.contains(e.target)) toggle(); });
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape' && isOpen) {
-      const hadFocus = menu.contains(document.activeElement);
-      toggle();
-      if (hadFocus) burger.focus();
-    }
-  });
-
-  addHoverMovement();
-  fitMenuWidth();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMenuWidth);
-  let rt = 0;
-  addEventListener('resize', () => {
-    cancelAnimationFrame(rt);
-    rt = requestAnimationFrame(() => {
-      fitMenuWidth();
-      if (raf) return;
-      G = null;
-      if (isOpen && !reduce.matches) { bake(); render(performance.now()); }
-    });
-  });
-})();
-</script>
-</body>
-</html>
+    const n = Math.ceil((X1
