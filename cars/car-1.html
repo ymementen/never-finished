@@ -33,12 +33,13 @@
     overflow-x: hidden;
   }
 
+  /* --- MENU (Exacte maten & werking van hoofdpagina) --- */
   .skid-top {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: var(--head, max(72px, 8.9vw));
     overflow: hidden;
-    z-index: 20;
+    z-index: 50;
   }
   .skid-burger {
     --bw: clamp(52px, 8vw, 120px);
@@ -82,18 +83,13 @@
     left: var(--pad, 7.2vw);
     width: var(--title-w, 84vw);
     height: calc(var(--bw) * .5);
-    padding-left: calc(var(--bw) * 1.15);
+    padding-left: calc(var(--bw) * .5);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--ink);
     z-index: 3;
     -webkit-mask-image: linear-gradient(to right, #000 calc(var(--rx) - 36px), transparent var(--rx));
     mask-image: linear-gradient(to right, #000 calc(var(--rx) - 36px), transparent var(--rx));
-  }
-  .skid-top.is-open .skid-menu {
-    -webkit-mask-image: none;
-    mask-image: none;
   }
   .skid-menu a {
     font-family: var(--font, inherit);
@@ -105,8 +101,9 @@
     padding: 6px 0;
   }
   .skid-menu a:hover { color: var(--green); }
-  .skid-menu a:focus-visible { outline: 3px solid var(--magenta, #f0f); outline-offset: 4px; }
+  .skid-menu a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
 
+  /* --- SECTIE 1: HERO (SS1) --- */
   .car-hero {
     position: relative;
     min-height: 100vh;
@@ -134,7 +131,7 @@
     grid-template-columns: 1fr 1.15fr;
     align-items: center;
     gap: 2vw;
-    margin-top: 2vh;
+    margin-top: -2vh;
     margin-bottom: 2vh;
   }
 
@@ -155,21 +152,24 @@
 
   .car-photo-wrap {
     position: relative;
+    width: 100%;
     z-index: 2;
   }
   .car-photo-wrap img {
     display: block;
     width: 100%;
     height: auto;
+    max-height: 48vh;
     object-fit: cover;
   }
 
+  /* --- CARROUSEL ONDERAAN --- */
   .car-carousel {
     width: 100vw;
     margin-left: calc(var(--pad) * -1);
     margin-right: calc(var(--pad) * -1);
     overflow: hidden;
-    padding: 2vh 0 3vh;
+    padding: 1.5vh 0 3vh;
     position: relative;
     z-index: 5;
   }
@@ -200,6 +200,7 @@
     100% { transform: translateX(-50%); }
   }
 
+  /* --- SECTIE 2: SCROLL (WIMPERS) --- */
   .car-scroll-section {
     padding: 8vh var(--pad) 16vh;
   }
@@ -217,16 +218,8 @@
     display: block;
     width: 100%;
     height: auto;
+    max-height: 55vh;
     object-fit: cover;
-  }
-  .car-lash-mark {
-    position: absolute;
-    right: 6%;
-    bottom: 2%;
-    color: var(--green);
-    font-size: 2.4vw;
-    line-height: 1;
-    pointer-events: none;
   }
   .car-glamour-copy {
     margin: 0;
@@ -280,12 +273,14 @@
     <div class="car-stage">
       <p class="car-meta"><span>Location: Denemarken</span><span>Productionyear: 2005</span></p>
       <div class="car-photo-wrap">
+        <!-- VERVANG DEZE SRC DOOR JE EIGEN AFBEELDINGSPAD -->
         <img src="yaris-back.jpg" alt="TOYOTA // yaris">
       </div>
     </div>
 
     <div class="car-carousel" aria-hidden="true">
       <div class="car-carousel-track">
+        <!-- Groep 1 -->
         <div class="car-carousel-group">
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <rect x="24" y="42" width="32" height="30" rx="3"/>
@@ -305,6 +300,7 @@
           </svg>
         </div>
 
+        <!-- Groep 2 -->
         <div class="car-carousel-group">
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <rect x="24" y="42" width="32" height="30" rx="3"/>
@@ -324,6 +320,7 @@
           </svg>
         </div>
 
+        <!-- Groep 3 -->
         <div class="car-carousel-group">
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <rect x="24" y="42" width="32" height="30" rx="3"/>
@@ -343,6 +340,7 @@
           </svg>
         </div>
 
+        <!-- Groep 4 -->
         <div class="car-carousel-group">
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <rect x="24" y="42" width="32" height="30" rx="3"/>
@@ -368,8 +366,8 @@
   <section class="car-scroll-section">
     <div class="car-glamour-row">
       <div class="car-lash-wrap">
+        <!-- VERVANG DEZE SRC DOOR JE EIGEN AFBEELDINGSPAD -->
         <img src="lashes-car.jpg" alt="Status: Wannebe glamour">
-        <span class="car-lash-mark" aria-hidden="true">x</span>
       </div>
       <p class="car-glamour-copy"><span>Status: Wannebe glamour</span><span>Looks: Very hard to look at</span></p>
     </div>
@@ -474,16 +472,4 @@
       pts.push({ x, y, th, u, yt: y - th / 2 + eT, yb: y + th / 2 + eB });
     }
 
-    g.fillStyle = '#ff00ff';
-    g.beginPath();
-    g.moveTo(pts[0].x, pts[0].yt);
-    for (const p of pts) g.lineTo(p.x, p.yt);
-    for (let k = pts.length - 1; k >= 0; k--) g.lineTo(pts[k].x, pts[k].yb);
-    g.closePath();
-    g.fill();
-
-    g.globalCompositeOperation = 'destination-out';
-    const kMin = Math.ceil((xP + 12 - x0) / step);
-    const dens = i === 1 ? 1.5 : 1;
-    for (let s = 0; s < 36 * dens; s++) {
-      const k0 = kMin + Math.floor(R() * (n -
+    g.fillStyle = '#ff00ff
