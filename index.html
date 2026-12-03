@@ -119,8 +119,12 @@
     font-size: 14vw;
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .line { transition: transform 180ms cubic-bezier(.2, .8, .2, 1); }
-    .line:hover { transform: translate(4px, -2px) skewX(-1deg); }
+    .pink-letter {
+      position: relative;
+      top: 0;
+      transition: top 150ms cubic-bezier(.2, .8, .2, 1);
+    }
+    .pink-letter:hover { top: -.12em; }
   }
   .line--last {
     position: relative;
@@ -211,6 +215,28 @@
   const lines  = [...title.querySelectorAll('.line')];
   const tags   = [...document.querySelectorAll('.tag span')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function wrapTitleLetters() {
+    for (const line of lines) {
+      const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      for (const node of textNodes) {
+        const fragment = document.createDocumentFragment();
+        for (const character of node.data) {
+          if (/\s/.test(character)) {
+            fragment.append(character);
+          } else {
+            const letter = document.createElement('span');
+            letter.className = 'pink-letter';
+            letter.textContent = character;
+            fragment.append(letter);
+          }
+        }
+        node.replaceWith(fragment);
+      }
+    }
+  }
 
   const clamp  = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -446,6 +472,7 @@
     }
   });
 
+  wrapTitleLetters();
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   let rt = 0;
