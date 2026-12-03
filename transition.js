@@ -28,6 +28,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      cursor: pointer;
     }
 
     #tireCanvas {
@@ -42,6 +43,7 @@
   </style>
 </head>
 <body>
+
   <a href="cars/car-1.html" class="tire-transition">BEKIJK CAR 1</a>
 
   <canvas id="tireCanvas"></canvas>
@@ -50,6 +52,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       const canvas = document.getElementById("tireCanvas");
       const ctx = canvas.getContext("2d");
+      let isTransitioning = false;
 
       function resize() {
         canvas.width = window.innerWidth;
@@ -87,6 +90,9 @@
       }
 
       function startTireTransition(targetUrl) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
         canvas.style.pointerEvents = "all";
         const w = canvas.width;
         const h = canvas.height;
@@ -109,16 +115,29 @@
             y: startY,
             angle: angle,
             width: 220 + Math.random() * 50,
-            speed: 55 + Math.random() * 35,
-            delay: Math.floor(Math.random() * 18),
+            speed: 65 + Math.random() * 35,
+            delay: Math.floor(Math.random() * 14),
             distance: 0,
-            maxDistance: diag + 400
+            maxDistance: diag + 350
           });
         }
 
         let frame = 0;
+        let redirected = false;
+
+        function goToPage() {
+          if (redirected) return;
+          redirected = true;
+          ctx.fillStyle = "#0a0a0a";
+          ctx.fillRect(0, 0, w, h);
+          window.location.assign(targetUrl);
+        }
+
+        // Harde garantie dat hij na max 1.1 seconde altijd naar cars/car-1.html gaat
+        setTimeout(goToPage, 1100);
 
         function animate() {
+          if (redirected) return;
           frame++;
           let allDone = true;
 
@@ -145,12 +164,7 @@
           if (!allDone) {
             requestAnimationFrame(animate);
           } else {
-            ctx.fillStyle = "#0a0a0a";
-            ctx.fillRect(0, 0, w, h);
-
-            setTimeout(() => {
-              window.location.href = targetUrl;
-            }, 120);
+            goToPage();
           }
         }
 
@@ -160,13 +174,14 @@
       document.querySelectorAll("a.tire-transition").forEach((link) => {
         link.addEventListener("click", (e) => {
           e.preventDefault();
-          const target = link.getAttribute("href");
+          const target = link.getAttribute("href") || "cars/car-1.html";
           startTireTransition(target);
         });
       });
 
       window.addEventListener("pageshow", (event) => {
         if (event.persisted) {
+          isTransitioning = false;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           canvas.style.pointerEvents = "none";
         }
