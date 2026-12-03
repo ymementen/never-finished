@@ -16,17 +16,15 @@
     --green:   #00ff00;
     --ink:     #000;
     --paper:   #fff;
-    --pad:     3.5vw;
-    --bw:      clamp(52px, 8vw, 120px);
-    --head:    calc(var(--bw) * .5 + max(14px, 2vw) + 2.5vw);
-    --font:    'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+    --pad:  3.5vw;
+    --bw:   clamp(52px, 8vw, 120px);
+    --head: calc(var(--bw) * .5 + max(14px, 2vw) + 2.5vw);
+    --font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    width: 100%;
-    min-height: 100vh;
     background: var(--ink);
     color: var(--magenta);
     font-family: var(--font);
@@ -40,7 +38,7 @@
     top: 0; left: 0; right: 0;
     height: var(--head, max(72px, 8.9vw));
     overflow: hidden;
-    z-index: 20;
+    z-index: 10;
   }
   .skid-burger {
     --bw: clamp(52px, 8vw, 120px);
@@ -98,16 +96,15 @@
     font-weight: 800;
     color: var(--magenta);
     text-decoration: none;
-    font-size: clamp(20px, 3.8vw, 56px);
+    font-size: clamp(18px, 3.6vw, 54px);
     line-height: 1;
     padding: 6px 0;
   }
   .skid-menu a:hover { color: var(--green); }
-  .skid-menu a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
+  .skid-menu a:focus-visible { outline: 3px solid var(--magenta, #f0f); outline-offset: 4px; }
 
   .car-hero {
     position: relative;
-    width: 100%;
     min-height: 100vh;
     padding: var(--head) var(--pad) 0;
     display: flex;
@@ -117,42 +114,43 @@
 
   .car-title {
     margin: 0;
+    line-height: .82;
+    letter-spacing: -.02em;
     color: var(--magenta);
-    font-size: 14vw;
-    line-height: 0.84;
-    letter-spacing: -0.02em;
     white-space: nowrap;
-    width: 100%;
+    width: max-content;
+    font-size: 14vw;
     position: relative;
     z-index: 5;
   }
 
   .car-stage {
     position: relative;
-    width: 100%;
     display: grid;
     grid-template-columns: 1fr 1.15fr;
     align-items: center;
-    gap: 2.5vw;
-    margin-top: 3vh;
-    margin-bottom: 3vh;
+    gap: 2vw;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
   }
 
   .car-meta {
+    margin: 0;
+    line-height: 1.09;
+    letter-spacing: -.015em;
     color: var(--magenta);
-    font-size: 4.2vw;
-    line-height: 1.06;
-    letter-spacing: -0.015em;
+    font-size: 5.5vw;
     position: relative;
     z-index: 6;
   }
-  .car-meta p {
-    margin: 0;
+  .car-meta span {
+    display: block;
+    width: max-content;
+    white-space: nowrap;
   }
 
   .car-photo-wrap {
     position: relative;
-    width: 100%;
     z-index: 2;
   }
   .car-photo-wrap img {
@@ -167,7 +165,7 @@
     margin-left: calc(var(--pad) * -1);
     margin-right: calc(var(--pad) * -1);
     overflow: hidden;
-    padding: 2vh 0 3.5vh;
+    padding: 2vh 0 3vh;
     position: relative;
     z-index: 5;
   }
@@ -200,15 +198,13 @@
   }
 
   .car-scroll-section {
-    width: 100%;
     padding: 8vh var(--pad) 16vh;
   }
   .car-glamour-row {
-    width: 100%;
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     align-items: center;
-    gap: 3vw;
+    gap: 2.5vw;
   }
   .car-lash-wrap {
     position: relative;
@@ -225,33 +221,27 @@
     right: 6%;
     bottom: 2%;
     color: var(--green);
-    font-size: 2.2vw;
+    font-size: 2.4vw;
     line-height: 1;
     pointer-events: none;
   }
   .car-glamour-copy {
-    color: var(--magenta);
-    font-size: 4.5vw;
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-  }
-  .car-glamour-copy p {
     margin: 0;
+    line-height: 1.09;
+    letter-spacing: -.015em;
+    color: var(--magenta);
+    font-size: 5.5vw;
+  }
+  .car-glamour-copy span {
+    display: block;
+    width: max-content;
+    white-space: nowrap;
   }
 
-  .hover-glyph { position: relative; }
-  .hover-glyph:hover { animation: glyph-nudge .18s ease-in-out infinite alternate; }
-  .hover-object:hover { animation: object-nudge .24s ease-in-out infinite alternate; }
-  @keyframes glyph-nudge {
-    to { top: -2px; left: 1px; }
-  }
-  @keyframes object-nudge {
-    to { translate: 1px -2px; }
-  }
+  .hover-glyph:hover { color: var(--green); }
 
   @media (prefers-reduced-motion: reduce) {
     .car-carousel-track { animation: none; }
-    .hover-glyph:hover, .hover-object:hover { animation: none; }
     .skid-canvas { display: none; }
     .skid-menu { opacity: 0; }
     .skid-top.is-open .skid-menu { opacity: 1; -webkit-mask-image: none; mask-image: none; }
@@ -270,8 +260,7 @@
   </button>
   <canvas class="skid-canvas" aria-hidden="true"></canvas>
   <nav class="skid-menu" id="menu" aria-label="Cars of the week" inert>
-    <a href="../index.html" class="tire-transition">HOME</a>
-    <a href="car-1.html">1.</a>
+    <a href="../index.html" class="tire-transition">1.</a>
     <a href="../index.html#car-2">2.</a>
     <a href="../index.html#car-3">3.</a>
     <a href="../index.html#car-4">4.</a>
@@ -286,10 +275,7 @@
     <h1 class="car-title">TOYOTA // yaris</h1>
 
     <div class="car-stage">
-      <div class="car-meta">
-        <p>Location: Denemarken</p>
-        <p>Productionyear: 2005</p>
-      </div>
+      <p class="car-meta"><span>Location: Denemarken</span><span>Productionyear: 2005</span></p>
       <div class="car-photo-wrap">
         <img src="yaris-back.jpg" alt="TOYOTA // yaris">
       </div>
@@ -298,46 +284,38 @@
     <div class="car-carousel" aria-hidden="true">
       <div class="car-carousel-track">
         <div class="car-carousel-group">
-          <!-- Lippenstift met schuine stift, ring en dop -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <rect x="24" y="42" width="32" height="30" rx="3"/>
             <rect x="22" y="36" width="36" height="6" rx="2"/>
             <path d="M29 36 L29 18 L47 10 L51 18 L51 36 Z"/>
           </svg>
-          <!-- Lippen met boven- en onderlip en mondlijn -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <path d="M8 41 C17 35, 25 27, 34 29 C37 30, 39 32, 40 32 C41 32, 43 30, 46 29 C55 27, 63 35, 72 41 C60 40, 49 41, 40 41 C31 41, 20 40, 8 41 Z"/>
             <path d="M9 43 C20 55, 30 58, 40 58 C50 58, 60 55, 71 43 C58 44, 49 44, 40 44 C31 44, 22 44, 9 43 Z"/>
             <path d="M12 41.5 C24 42.5, 33 41, 40 42.2 C47 41, 56 42.5, 68 41.5" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <!-- Ster -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <polygon points="40,8 49,29 72,31 54,46 60,68 40,56 20,68 26,46 8,31 31,29"/>
           </svg>
-          <!-- Hart -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <path d="M40 68 C40 68, 10 48, 10 26 C10 16, 18 10, 27 10 C33 10, 37 14, 40 19 C43 14, 47 10, 53 10 C62 10, 70 16, 70 26 C70 48, 40 68, 40 68 Z"/>
           </svg>
         </div>
 
         <div class="car-carousel-group">
-          <!-- Lippenstift met schuine stift, ring en dop -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <rect x="24" y="42" width="32" height="30" rx="3"/>
             <rect x="22" y="36" width="36" height="6" rx="2"/>
             <path d="M29 36 L29 18 L47 10 L51 18 L51 36 Z"/>
           </svg>
-          <!-- Lippen met boven- en onderlip en mondlijn -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <path d="M8 41 C17 35, 25 27, 34 29 C37 30, 39 32, 40 32 C41 32, 43 30, 46 29 C55 27, 63 35, 72 41 C60 40, 49 41, 40 41 C31 41, 20 40, 8 41 Z"/>
             <path d="M9 43 C20 55, 30 58, 40 58 C50 58, 60 55, 71 43 C58 44, 49 44, 40 44 C31 44, 22 44, 9 43 Z"/>
             <path d="M12 41.5 C24 42.5, 33 41, 40 42.2 C47 41, 56 42.5, 68 41.5" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
-          <!-- Ster -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <polygon points="40,8 49,29 72,31 54,46 60,68 40,56 20,68 26,46 8,31 31,29"/>
           </svg>
-          <!-- Hart -->
           <svg class="car-icon" viewBox="0 0 80 80" fill="currentColor">
             <path d="M40 68 C40 68, 10 48, 10 26 C10 16, 18 10, 27 10 C33 10, 37 14, 40 19 C43 14, 47 10, 53 10 C62 10, 70 16, 70 26 C70 48, 40 68, 40 68 Z"/>
           </svg>
@@ -352,10 +330,7 @@
         <img src="lashes-car.jpg" alt="Status: Wannebe glamour">
         <span class="car-lash-mark" aria-hidden="true">x</span>
       </div>
-      <div class="car-glamour-copy">
-        <p>Status: Wannebe glamour</p>
-        <p>Looks: Very hard to look at</p>
-      </div>
+      <p class="car-glamour-copy"><span>Status: Wannebe glamour</span><span>Looks: Very hard to look at</span></p>
     </div>
   </section>
 </main>
@@ -369,6 +344,9 @@
   const menu   = document.getElementById('menu');
   const cv     = header.querySelector('.skid-canvas');
   const ctx    = cv.getContext('2d');
+  const title  = document.querySelector('.car-title');
+  const metaSpans = [...document.querySelectorAll('.car-meta span')];
+  const glamSpans = [...document.querySelectorAll('.car-glamour-copy span')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   const clamp  = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -384,19 +362,17 @@
     el.style.fontSize = fs + 'px';
     return fs;
   }
-
-  function fitLayout() {
+  function fit() {
     const vw = root.clientWidth;
     const pad = parseFloat(getComputedStyle(burger).left);
     const full = vw - 2 * pad;
-    const titleEl = document.querySelector('.car-title');
-    if (titleEl) fitTo(titleEl, full);
-    document.querySelectorAll('.car-meta p').forEach(p => fitTo(p, full * 0.44, vw * 0.045));
-    document.querySelectorAll('.car-glamour-copy p').forEach(p => fitTo(p, full * 0.46, vw * 0.048));
+    if (title) fitTo(title, full);
+    metaSpans.forEach(s => fitTo(s, full * 0.44));
+    glamSpans.forEach(s => fitTo(s, full * 0.45));
     root.style.setProperty('--title-w', full + 'px');
   }
 
-  function addHoverMovement() {
+  function wrapTextCharacters() {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const textNodes = [];
     while (walker.nextNode()) {
@@ -418,10 +394,6 @@
       }
       node.replaceWith(fragment);
     });
-
-    document.querySelectorAll('button, img').forEach(object => {
-      object.classList.add('hover-object');
-    });
   }
 
   const T_BURN = 300, T_HEAD = 340, T_TAIL_AT = 480, T_TAIL = 330, STAGGER = 14;
@@ -439,4 +411,80 @@
 
     const R = rng(7000 + i * 131);
     const step = 1.5;
-    const n = Math.ceil((X1
+    const n = Math.ceil((X1 - x0) / step);
+    const A = H * 0.085;
+    const phi = i * 0.55;
+    const ph = [R() * 6.283, R() * 6.283, R() * 6.283];
+    const pts = [];
+    for (let k = 0; k <= n; k++) {
+      const x = x0 + k * step;
+      const u = clamp((x - xP) / (X1 - xP));
+      const y = ys[i] + A * Math.sin(u * Math.PI * 2.4 + phi) * smooth(0, .3, u) + (i - 1) * pitch * .85 * u;
+      let th = bh * PATCH;
+      if (x > xP) {
+        const m = PATCH - .5 * smooth(0, .5, u) - .5 * smooth(.5, 1, u);
+        th = bh * m * (1 + .16 * Math.sin(x * .043 + ph[0]) + .1 * Math.sin(x * .11 + ph[1]));
+      }
+      const rough = smooth(xP, xP + 60, x);
+      const eT = ((R() - .5) * .28 * bh + Math.sin(x * .9 + ph[2]) * .05 * bh) * rough;
+      const eB = (R() - .5) * .28 * bh * rough;
+      pts.push({ x, y, th, u, yt: y - th / 2 + eT, yb: y + th / 2 + eB });
+    }
+
+    g.fillStyle = '#ff00ff';
+    g.beginPath();
+    g.moveTo(pts[0].x, pts[0].yt);
+    for (const p of pts) g.lineTo(p.x, p.yt);
+    for (let k = pts.length - 1; k >= 0; k--) g.lineTo(pts[k].x, pts[k].yb);
+    g.closePath();
+    g.fill();
+
+    g.globalCompositeOperation = 'destination-out';
+    const kMin = Math.ceil((xP + 12 - x0) / step);
+    const dens = i === 1 ? 1.5 : 1;
+    for (let s = 0; s < 36 * dens; s++) {
+      const k0 = kMin + Math.floor(R() * (n - kMin));
+      const len = Math.floor((40 + R() * 260) / step);
+      const off = (R() - .5) * .8;
+      g.strokeStyle = `rgba(0,0,0,${(.35 + R() * .5).toFixed(2)})`;
+      g.lineWidth = .5 + R() * .9;
+      g.beginPath();
+      for (let k = k0; k <= Math.min(n, k0 + len); k++) {
+        const p = pts[k];
+        if (k === k0) g.moveTo(p.x, p.y + off * p.th);
+        else g.lineTo(p.x, p.y + off * p.th);
+      }
+      g.stroke();
+    }
+    for (let s = 0; s < 520 * dens; s++) {
+      const k = kMin + Math.floor(R() * (n - kMin));
+      const p = pts[k];
+      if (R() > .25 + .75 * p.u) continue;
+      g.fillStyle = `rgba(0,0,0,${(.5 + R() * .5).toFixed(2)})`;
+      g.fillRect(p.x, p.y + (R() - .5) * p.th * 1.05, 1 + R() * 4, .6 + R() * 1.3);
+    }
+    const xa = xP + (X1 - xP) * .5;
+    const gr = g.createLinearGradient(xa, 0, X1, 0);
+    gr.addColorStop(0, 'rgba(0,0,0,0)');
+    gr.addColorStop(1, 'rgba(0,0,0,.65)');
+    g.fillStyle = gr;
+    g.fillRect(xa, 0, X1 - xa + 4, H);
+    return c;
+  }
+
+  function bake() {
+    const hr = header.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = hr.width, H = hr.height;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const rects = bars.map(b => b.getBoundingClientRect());
+    const x0 = rects[0].left - hr.left;
+    const bw = rects[0].width;
+    const bh = rects[0].height;
+    const ys = rects.map(r => r.top - hr.top + r.height / 2);
+    const pitch = ys[1] - ys[0];
+    const xP = x0 + bw;
+    const X1 = W + 70;
+    const geo = { W, H, dpr, x0, bw, bh, ys, pitch, xP, X1 };
+    G = { ...geo, tex: ys.map((_, i) => bakeTrack
