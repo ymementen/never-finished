@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ugly // Weird Cars of the Week</title>
-<script src="transition.js"></script>
+<script src="transition.js" defer></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +180,7 @@
   </button>
   <canvas class="skid-canvas" aria-hidden="true"></canvas>
   <nav class="skid-menu" id="menu" aria-label="Cars of the week" inert>
-    <a href="cars/car-1.html">1.</a>
+    <a href="cars/car-1.html" class="tire-transition">1.</a>
     <a href="#car-2">2.</a>
     <a href="#car-3">3.</a>
     <a href="#car-4">4.</a>
@@ -468,7 +468,10 @@
   }
 
   burger.addEventListener('click', toggle);
-  menu.addEventListener('click', e => { if (e.target.closest('a')) toggle(); });
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a.tire-transition')) return;
+    if (e.target.closest('a')) toggle();
+  });
   document.addEventListener('click', e => { if (isOpen && !header.contains(e.target)) toggle(); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && isOpen) {
