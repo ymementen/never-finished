@@ -145,8 +145,6 @@
     height: 100%;
     animation: spin 2.4s linear infinite;
   }
-  .wheel:hover img { animation: spin .6s linear infinite; }
-  .wheel:active img { animation-duration: .2s; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .hover-glyph { position: relative; }
   .hover-glyph:hover { animation: glyph-nudge .18s ease-in-out infinite alternate; }
@@ -170,7 +168,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wheel img, .wheel:hover img, .wheel:active img { animation: none; }
+    .wheel img { animation: none; }
     .hover-glyph:hover, .hover-object:hover { animation: none; }
     .skid-canvas { display: none; }
     .skid-menu { opacity: 0; }
@@ -227,10 +225,41 @@
   const lines  = [...title.querySelectorAll('.line')];
   const tags   = [...document.querySelectorAll('.tag span')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const wheel  = document.querySelector('.wheel');
+  const wheelSpin = wheel.querySelector('img').getAnimations()[0];
 
   const clamp  = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const rng    = seed => () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+
+  if (wheelSpin) {
+    let hovered = false, pressed = false, rateFrame = 0, rateStart = 0, fromRate = 1, targetRate = 1;
+    function updateWheelRate() {
+      fromRate = wheelSpin.playbackRate;
+      targetRate = pressed ? 6 : hovered ? 2 : 1;
+      rateStart = performance.now();
+      if (!rateFrame) rateFrame = requestAnimationFrame(animateWheelRate);
+    }
+    function animateWheelRate(now) {
+      const progress = Math.min((now - rateStart) / 250, 1);
+      wheelSpin.playbackRate = fromRate + (targetRate - fromRate) * smooth(0, 1, progress);
+      if (progress < 1) rateFrame = requestAnimationFrame(animateWheelRate);
+      else rateFrame = 0;
+    }
+
+    wheel.addEventListener('pointerenter', () => { hovered = true; updateWheelRate(); });
+    wheel.addEventListener('pointerleave', () => { hovered = false; updateWheelRate(); });
+    wheel.addEventListener('pointerdown', () => { pressed = true; updateWheelRate(); });
+    window.addEventListener('pointerup', () => { pressed = false; updateWheelRate(); });
+    window.addEventListener('pointercancel', () => { pressed = false; updateWheelRate(); });
+    wheel.addEventListener('keydown', e => {
+      if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { pressed = true; updateWheelRate(); }
+    });
+    wheel.addEventListener('keyup', e => {
+      if (e.key === ' ' || e.key === 'Enter') { pressed = false; updateWheelRate(); }
+    });
+    wheel.addEventListener('blur', () => { pressed = false; updateWheelRate(); });
+  }
 
   function fitTo(el, target, maxFs) {
     el.style.fontSize = '100px';
