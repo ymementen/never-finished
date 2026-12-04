@@ -39,7 +39,7 @@
     top: 0; left: 0; right: 0;
     height: var(--head, max(72px, 8.9vw));
     overflow: hidden;
-    z-index: 50;
+    z-index: 10;
   }
   .skid-burger {
     --bw: clamp(52px, 8vw, 120px);
@@ -55,7 +55,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    z-index: 4;
+    z-index: 1;
   }
   .skid-burger::before { content: ""; position: absolute; inset: -14px; }
   .skid-burger:focus-visible { outline: 3px solid var(--magenta); outline-offset: 8px; }
@@ -144,7 +144,7 @@
     position: relative;
     z-index: 6;
   }
-  .car-meta span {
+  .car-meta > span {
     display: block;
     width: max-content;
     white-space: nowrap;
@@ -228,7 +228,7 @@
     color: var(--magenta);
     font-size: 5.5vw;
   }
-  .car-glamour-copy span {
+  .car-glamour-copy > span {
     display: block;
     width: max-content;
     white-space: nowrap;
@@ -384,8 +384,8 @@
   const cv     = header.querySelector('.skid-canvas');
   const ctx    = cv.getContext('2d');
   const title  = document.querySelector('.car-title');
-  const metaSpans = [...document.querySelectorAll('.car-meta span')];
-  const glamSpans = [...document.querySelectorAll('.car-glamour-copy span')];
+  const metaSpans = [...document.querySelectorAll('.car-meta > span')];
+  const glamSpans = [...document.querySelectorAll('.car-glamour-copy > span')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   const clamp  = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -393,8 +393,15 @@
   const rng    = seed => () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 
   function fitTo(el, target, maxFs) {
-    el.style.fontSize = '100px';
-    const w = el.getBoundingClientRect().width;
+    const probe = el.cloneNode(false);
+    probe.textContent = el.textContent;
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.position = 'absolute';
+    probe.style.visibility = 'hidden';
+    probe.style.fontSize = '100px';
+    el.after(probe);
+    const w = probe.getBoundingClientRect().width;
+    probe.remove();
     if (!w) return 100;
     let fs = 100 * target / w;
     if (maxFs) fs = Math.min(fs, maxFs);
@@ -472,7 +479,7 @@
       pts.push({ x, y, th, u, yt: y - th / 2 + eT, yb: y + th / 2 + eB });
     }
 
-    g.fillStyle = '#000';
+    g.fillStyle = '#ff00ff';
     g.beginPath();
     g.moveTo(pts[0].x, pts[0].yt);
     for (const p of pts) g.lineTo(p.x, p.yt);
@@ -507,7 +514,7 @@
     const xa = xP + (X1 - xP) * .5;
     const gr = g.createLinearGradient(xa, 0, X1, 0);
     gr.addColorStop(0, 'rgba(0,0,0,0)');
-    gr.addColorStop(1, 'rgba(0,0,0,.65)');
+    gr.addColorStop(1, 'rgba(255,0,255,.65)');
     g.fillStyle = gr;
     g.fillRect(xa, 0, X1 - xa + 4, H);
     return c;
