@@ -18,7 +18,7 @@
     --bg:  var(--magenta);
     --fg:  var(--green);
     --hov: var(--ink);
-    --menu: var(--magenta);
+    --menu: var(--ink);
     --pad:  3.5vw;
     --bw:   clamp(52px, 8vw, 120px);
     --head: calc(var(--bw) * .5 + max(14px, 2vw) + 2.5vw);
@@ -36,7 +36,7 @@
     overflow-x: hidden;
   }
 
-  /* --- MENU (zelfde werking als hoofdpagina, nu groen op magenta) --- */
+  /* --- MENU (zwart met groene hover) --- */
   .skid-top {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -63,6 +63,7 @@
   .skid-burger::before { content: ""; position: absolute; inset: -14px; }
   .skid-burger:focus-visible { outline: 3px solid var(--menu); outline-offset: 8px; }
   .skid-bar { display: block; height: calc(var(--bw) * .1); background: var(--menu); }
+  .skid-burger:hover .skid-bar { background: var(--green); }
   .skid-burger.is-skidding .skid-bar { visibility: hidden; }
 
   .skid-canvas {
@@ -134,9 +135,10 @@
   .car-copy > span { display: block; width: max-content; white-space: nowrap; letter-spacing: -.015em; }
 
   /* --- SS2: FACK-OFF carrousel (bij scrollen) --- */
-  .car-photo--2 { left: 55%; top: 21.86%; width: 34%; height: 74%; }
+  .car-second { --car2-offset: 4vh; }
+  .car-photo--2 { left: 55%; top: calc(21.86% + var(--car2-offset)); width: 34%; height: 74%; }
   .car-marquee {
-    position: absolute; left: 0; right: 0; top: 20.1%; transform: translateY(-50%);
+    position: absolute; left: 0; right: 0; top: calc(20.1% + var(--car2-offset)); transform: translateY(-50%);
     margin: 0; overflow: hidden;
     font-size: 13.2vw; font-weight: 800; line-height: .9;
     white-space: nowrap; z-index: 5;
@@ -149,7 +151,7 @@
   .car-marquee-group > span { display: block; white-space: nowrap; letter-spacing: -.02em; }
   @keyframes marquee { to { transform: translateX(-50%); } }
   .car-meta {
-    position: absolute; left: 8.79%; top: 73.4%; transform: translateY(-50%);
+    position: absolute; left: 8.79%; top: calc(73.4% + var(--car2-offset)); transform: translateY(-50%);
     margin: 0; width: max-content;
     font-size: 3.6vw; line-height: 1.09; letter-spacing: -.015em;
     white-space: nowrap; z-index: 6;
