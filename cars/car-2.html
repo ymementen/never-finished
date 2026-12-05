@@ -18,6 +18,7 @@
     --bg:  var(--magenta);
     --fg:  var(--green);
     --hov: var(--ink);
+    --menu: var(--magenta);
     --pad:  3.5vw;
     --bw:   clamp(52px, 8vw, 120px);
     --head: calc(var(--bw) * .5 + max(14px, 2vw) + 2.5vw);
@@ -60,8 +61,8 @@
     z-index: 1;
   }
   .skid-burger::before { content: ""; position: absolute; inset: -14px; }
-  .skid-burger:focus-visible { outline: 3px solid var(--fg); outline-offset: 8px; }
-  .skid-bar { display: block; height: calc(var(--bw) * .1); background: var(--fg); }
+  .skid-burger:focus-visible { outline: 3px solid var(--menu); outline-offset: 8px; }
+  .skid-bar { display: block; height: calc(var(--bw) * .1); background: var(--menu); }
   .skid-burger.is-skidding .skid-bar { visibility: hidden; }
 
   .skid-canvas {
@@ -91,123 +92,83 @@
   .skid-menu a {
     font-family: var(--font, inherit);
     font-weight: 800;
-    color: var(--fg);
+    color: var(--menu);
     text-decoration: none;
     font-size: clamp(18px, 3.6vw, 54px);
     line-height: 1;
     padding: 6px 0;
   }
-  .skid-menu a:hover { color: var(--hov); }
-  .skid-menu a:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+  .skid-menu a:hover { color: var(--green); }
+  .skid-menu a:focus-visible { outline: 3px solid var(--menu); outline-offset: 4px; }
 
   /* --- SECTIES --- */
+  html { scroll-snap-type: y proximity; }
   .car-hero, .car-second {
     position: relative;
     height: 100vh;
     height: max(100svh, 560px);
     overflow: hidden;
+    scroll-snap-align: start;
   }
   .car-photo-wrap { position: absolute; z-index: 2; }
-  .car-photo-wrap img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: fill;            /* foto's bewust uitgerekt */
-  }
+  .car-photo-wrap img { display: block; width: 100%; height: 100%; object-fit: fill; } /* uitgerekt */
 
-  /* --- SECTIE 1: HERO (FACK-OFF carrousel) --- */
+  /* --- SS1: MERCEDES (bovenaan) --- */
+  .car-photo--1 { left: 7.79%; top: 28.63%; width: 42.46%; height: 69.06%; }
   .car-title {
-    position: absolute;
-    top: calc(var(--head) - 3.3vw);
-    left: 0; right: 0;
-    margin: 0;
-    overflow: hidden;
-    font-size: 14vw;
-    font-weight: 800;
-    line-height: .9;
-    letter-spacing: -.02em;
-    white-space: nowrap;
-    z-index: 5;
-  }
-  .car-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 15s linear infinite;
-    will-change: transform;
-  }
-  .car-marquee-group {
-    display: flex;
-    flex: 0 0 auto;
-    gap: .55em;
-    padding-right: .55em;
-  }
-  .car-marquee-group > span { display: block; white-space: nowrap; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
-  .car-photo--1 { left: 47.4%; top: 22%;   width: 43%;   height: 68%; }
-  .car-meta {
-    position: absolute;
-    left: 8.8%; top: 70%;
-    margin: 0;
-    width: max-content;
-    font-size: 3.6vw;
-    line-height: 1.09;
-    letter-spacing: -.015em;
-    white-space: nowrap;
-    z-index: 6;
-  }
-
-  /* --- SECTIE 2: SCROLL --- */
-  .car-photo--2 { left: 7.8%; top: 28.6%; width: 42.5%; height: 69%; }
-  .car-title-2 {
-    position: absolute;
-    right: 6.7%; top: 9.6%;
-    margin: 0;
-    width: max-content;
-    font-size: 14.7vw;
-    font-weight: 800;
-    line-height: .9;
-    letter-spacing: -.02em;
-    white-space: nowrap;
-    z-index: 5;
+    position: absolute; right: 6.74%; top: 21%; transform: translateY(-50%);
+    margin: 0; width: max-content;
+    font-size: 14.7vw; font-weight: 800; line-height: .9; letter-spacing: -.02em;
+    white-space: nowrap; z-index: 5;
   }
   .car-sub {
-    position: absolute;
-    right: 6.9%; top: 33.5%;
-    margin: 0;
-    width: max-content;
-    font-size: 3.7vw;
-    line-height: 1.09;
-    letter-spacing: -.015em;
-    white-space: nowrap;
-    z-index: 5;
+    position: absolute; right: 6.9%; top: 37%; transform: translateY(-50%);
+    margin: 0; width: max-content;
+    font-size: 3.7vw; line-height: 1.09; letter-spacing: -.015em;
+    white-space: nowrap; z-index: 5;
   }
   .car-copy {
-    position: absolute;
-    left: 53.4%; top: 77.3%;
-    margin: 0;
-    font-size: 3.5vw;
-    line-height: .95;
-    letter-spacing: -.015em;
-    z-index: 5;
+    position: absolute; left: 53.4%; top: 83.1%; transform: translateY(-50%);
+    margin: 0; font-size: 3.5vw; line-height: .92; z-index: 5;
   }
-  .car-copy > span { display: block; width: max-content; white-space: nowrap; }
+  .car-copy > span { display: block; width: max-content; white-space: nowrap; letter-spacing: -.015em; }
+
+  /* --- SS2: FACK-OFF carrousel (bij scrollen) --- */
+  .car-photo--2 { left: 47.36%; top: 21.86%; width: 42.97%; height: 68.29%; }
+  .car-marquee {
+    position: absolute; left: 0; right: 0; top: 20.1%; transform: translateY(-50%);
+    margin: 0; overflow: hidden;
+    font-size: 13.2vw; font-weight: 800; line-height: .9;
+    white-space: nowrap; z-index: 5;
+  }
+  .car-marquee-track {
+    display: flex; width: max-content; margin-left: 3.2vw;
+    animation: marquee 15s linear infinite; will-change: transform;
+  }
+  .car-marquee-group { display: flex; flex: 0 0 auto; gap: 8vw; padding-right: 8vw; }
+  .car-marquee-group > span { display: block; white-space: nowrap; letter-spacing: -.02em; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .car-meta {
+    position: absolute; left: 8.79%; top: 73.4%; transform: translateY(-50%);
+    margin: 0; width: max-content;
+    font-size: 3.6vw; line-height: 1.09; letter-spacing: -.015em;
+    white-space: nowrap; z-index: 6;
+  }
 
   .hover-glyph:hover { color: var(--hov); }
 
   /* --- MOBIEL: alles onder elkaar --- */
   @media (max-width: 760px) {
     .car-hero, .car-second { height: auto; min-height: max(100svh, 560px); display: flex; flex-direction: column; }
-    .car-hero { padding: calc(var(--head) - 3.3vw) 0 8vh; gap: 5vh; }
-    .car-title { position: relative; top: auto; }
-    .car-hero .car-photo-wrap { position: relative; left: auto; top: auto; width: 84vw; height: 46vh; margin: 0 auto; }
-    .car-meta { position: relative; left: auto; top: auto; margin-left: var(--pad); }
-    .car-second { padding: 12vh var(--pad) 8vh; gap: 3vh; }
-    .car-title-2, .car-sub { position: relative; top: auto; right: auto; align-self: flex-end; }
-    .car-title-2 { order: 1; }
-    .car-sub { order: 2; }
-    .car-second .car-photo-wrap { order: 3; position: relative; left: auto; top: auto; width: 100%; height: 42vh; }
-    .car-copy { order: 4; position: relative; left: auto; top: auto; }
+    .car-hero { padding: calc(var(--head) - 3.3vw) var(--pad) 8vh; gap: 3vh; }
+    .car-title, .car-sub { position: relative; top: auto; right: auto; transform: none; align-self: flex-end; }
+    .car-title { order: 1; } .car-sub { order: 2; }
+    .car-hero .car-photo-wrap { order: 3; position: relative; left: auto; top: auto; width: 100%; height: 42vh; }
+    .car-copy { order: 4; position: relative; left: auto; top: auto; transform: none; }
+    .car-second { padding: 12vh 0 8vh; gap: 4vh; }
+    .car-marquee { position: relative; top: auto; transform: none; }
+    .car-second .car-photo-wrap { position: relative; left: auto; top: auto; width: 84vw; height: 46vh; margin: 0 auto; }
+    .car-meta { position: relative; left: auto; top: auto; transform: none; margin-left: var(--pad); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -231,7 +192,7 @@
   <canvas class="skid-canvas" aria-hidden="true"></canvas>
   <nav class="skid-menu" id="menu" aria-label="Cars of the week" inert>
     <a href="../index.html" class="tire-transition">1.</a>
-    <a href="car-2.html" class="tire-transition">2.</a>
+    <a href="../index.html#car-2">2.</a>
     <a href="../index.html#car-3">3.</a>
     <a href="../index.html#car-4">4.</a>
     <a href="../index.html#car-5">5.</a>
@@ -243,27 +204,26 @@
 <main>
   <!-- SS1: bovenaan -->
   <section class="car-hero">
-    <h1 class="car-title" aria-label="FACK-OFF">
-      <span class="car-marquee-track" aria-hidden="true">
-        <span class="car-marquee-group"><span>FACK - OFF</span><span>FACK - OFF</span><span>FACK - OFF</span></span>
-        <span class="car-marquee-group"><span>FACK - OFF</span><span>FACK - OFF</span><span>FACK - OFF</span></span>
-      </span>
-    </h1>
-
     <div class="car-photo-wrap car-photo--1">
-      <img src="../merc%20raced.jpg" alt="Mercedes S63 Brabus met kenteken FACK-OFF">
+      <img src="../merc%20raced.jpg" alt="Mercedes S63 Brabus geparkeerd bij een haag">
     </div>
-    <p class="car-meta">This merc has seen better days..</p>
+    <h1 class="car-title">MERCEDES</h1>
+    <p class="car-sub">s63 brabus v12 maybach??</p>
+    <p class="car-copy"><span>Exhaust count: yes</span><span>Status: why would you do this?</span></p>
   </section>
 
   <!-- SS2: verschijnt bij scrollen -->
   <section class="car-second">
+    <h2 class="car-marquee" aria-label="FACK-OFF">
+      <span class="car-marquee-track" aria-hidden="true">
+        <span class="car-marquee-group"><span>FACK - OFF</span><span>FACK - OFF</span><span>FACK - OFF</span></span>
+        <span class="car-marquee-group"><span>FACK - OFF</span><span>FACK - OFF</span><span>FACK - OFF</span></span>
+      </span>
+    </h2>
     <div class="car-photo-wrap car-photo--2">
-      <img src="../merc%20raced%202.jpg" alt="Mercedes S63 Brabus geparkeerd">
+      <img src="../merc%20raced%202.jpg" alt="Mercedes S63 Brabus met kenteken FACK-OFF">
     </div>
-    <h2 class="car-title-2">MERCEDES</h2>
-    <p class="car-sub">s63 brabus v12 maybach??</p>
-    <p class="car-copy"><span>Exhaust count: yes</span><span>Status: why would you do this?</span></p>
+    <p class="car-meta">This merc has seen better days..</p>
   </section>
 </main>
 
@@ -276,10 +236,12 @@
   const menu   = document.getElementById('menu');
   const cv     = header.querySelector('.skid-canvas');
   const ctx    = cv.getContext('2d');
-  const heroMeta  = document.querySelector('.car-meta');
-  const mercTitle = document.querySelector('.car-title-2');
+  const mercTitle = document.querySelector('.car-title');
   const mercSub   = document.querySelector('.car-sub');
   const copySpans = [...document.querySelectorAll('.car-copy > span')];
+  const marquee   = document.querySelector('.car-marquee');
+  const unit      = marquee.querySelector('.car-marquee-group > span');
+  const heroMeta  = document.querySelector('.car-meta');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   const clamp  = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -299,21 +261,22 @@
     return w;
   }
   // alle elementen krijgen dezelfde fontgrootte; het breedste past in 'target'
-  function fitGroup(els, target) {
+  function fitGroup(els, target, apply = els) {
     const w = Math.max(...els.map(widthAt100));
     if (!w) return;
     const fs = 100 * target / w;
-    els.forEach(el => { el.style.fontSize = fs + 'px'; });
+    apply.forEach(el => { el.style.fontSize = fs + 'px'; });
   }
   function fit() {
     const vw = root.clientWidth;
     const pad = parseFloat(getComputedStyle(burger).left);
     const full = vw - 2 * pad;
     const narrow = vw <= 760;
-    fitGroup([heroMeta],  narrow ? full * .92 : vw * .43);
-    fitGroup([mercTitle], narrow ? full       : vw * .587);
-    fitGroup([mercSub],   narrow ? full * .8  : vw * .369);
-    fitGroup(copySpans,   narrow ? full * .9  : vw * .421);
+    fitGroup([mercTitle], narrow ? full : vw * .5875);
+    fitGroup([mercSub],   narrow ? full * .8 : vw * .369);
+    fitGroup(copySpans,   narrow ? full * .9 : vw * .4214);
+    fitGroup([unit], vw * .5367, [marquee]);
+    fitGroup([heroMeta],  narrow ? full * .92 : vw * .433);
     root.style.setProperty('--title-w', full + 'px');
   }
 
@@ -377,7 +340,7 @@
       pts.push({ x, y, th, u, yt: y - th / 2 + eT, yb: y + th / 2 + eB });
     }
 
-    g.fillStyle = '#00ff00';
+    g.fillStyle = '#ff00ff';
     g.beginPath();
     g.moveTo(pts[0].x, pts[0].yt);
     for (const p of pts) g.lineTo(p.x, p.yt);
@@ -412,7 +375,7 @@
     const xa = xP + (X1 - xP) * .5;
     const gr = g.createLinearGradient(xa, 0, X1, 0);
     gr.addColorStop(0, 'rgba(0,0,0,0)');
-    gr.addColorStop(1, 'rgba(0,255,0,.65)');
+    gr.addColorStop(1, 'rgba(255,0,255,.65)');
     g.fillStyle = gr;
     g.fillRect(xa, 0, X1 - xa + 4, H);
     return c;
