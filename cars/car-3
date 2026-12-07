@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESLA // model 3</title>
+<script src="../transition.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --magenta: #ff00ff;
+    --green:   #00ff00;
+    --ink:     #000;
+    --bg:  var(--green);
+    --fg:  var(--ink);
+    --hov: var(--magenta);
+    --menu: var(--green);
+    --pad:  3.5vw;
+    --bw:   clamp(52px, 8vw, 120px);
+    --head: calc(var(--bw) * .5 + max(14px, 2vw) + 2.5vw);
+    --font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-weight: 800;
+    font-stretch: 62%;
+    overflow-x: hidden;
+  }
+
+  /* --- MENU (zelfde werking als hoofdpagina, nu groen op magenta) --- */
+  .skid-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: var(--head, max(72px, 8.9vw));
+    overflow: hidden;
+    z-index: 10;
+  }
+  .skid-burger {
+    --bw: clamp(52px, 8vw, 120px);
+    position: absolute;
+    top: max(14px, 2vw);
+    left: var(--pad, 7.2vw);
+    width: var(--bw);
+    height: calc(var(--bw) * .5);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1;
+  }
+  .skid-burger::before { content: ""; position: absolute; inset: -14px; }
+  .skid-burger:focus-visible { outline: 3px solid var(--menu); outline-offset: 8px; }
+  .skid-bar { display: block; height: calc(var(--bw) * .1); background: var(--menu); }
+  .skid-burger.is-skidding .skid-bar { visibility: hidden; }
+
+  .skid-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .skid-menu {
+    --bw: clamp(52px, 8vw, 120px);
+    --rx: 0px;
+    position: absolute;
+    top: max(14px, 2vw);
+    left: var(--pad, 7.2vw);
+    width: var(--title-w, 84vw);
+    height: calc(var(--bw) * .5);
+    padding-left: calc(var(--bw) * .5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 3;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(var(--rx) - 36px), transparent var(--rx));
+    mask-image: linear-gradient(to right, #000 calc(var(--rx) - 36px), transparent var(--rx));
+  }
+  .skid-menu a {
+    font-family: var(--font, inherit);
+    font-weight: 800;
+    color: var(--menu);
+    text-decoration: none;
+    font-size: clamp(18px, 3.6vw, 54px);
+    line-height: 1;
+    padding: 6px 0;
+  }
+  .skid-menu a:hover { color: var(--magenta); }
+  .skid-menu a:focus-visible { outline: 3px solid var(--menu); outline-offset: 4px; }
+
+  /* --- SECTIES --- */
+  html { scroll-snap-type: y proximity; }
+  .car-hero, .car-second {
+    position: relative;
+    height: 100vh;
+    height: max(100svh, 560px);
+    overflow: hidden;
+    scroll-snap-align: start;
+  }
+  .car-photo-wrap { position: absolute; z-index: 2; }
+  .car-photo-wrap img { display: block; width: 100%; height: 100%; object-fit: fill; } /* uitgerekt */
+
+  /* --- SS1: TESLA (bovenaan) --- */
+  .car-photo--1 { left: 23.05%; top: 9.81%; width: 58.59%; height: 67.12%; }
+  .car-title {
+    position: absolute; left: 5.55%; top: 84.5%; transform: translateY(-50%);
+    margin: 0; width: max-content;
+    font-size: 14.2vw; font-weight: 800; line-height: .9; letter-spacing: -.02em;
+    white-space: nowrap; z-index: 5;
+  }
+  .car-sub {
+    position: absolute; right: 6.08%; top: 91.2%; transform: translateY(-50%);
+    margin: 0; width: max-content;
+    font-size: 3.8vw; line-height: 1.09; letter-spacing: -.015em;
+    white-space: nowrap; z-index: 5;
+  }
+
+  /* --- SS2: Elon (bij scrollen) --- */
+  .car-photo--2 { left: 46.24%; top: 27.78%; width: 38.73%; height: 63.41%; }
+  .car-note {
+    position: absolute; left: 8.8%; top: 13.8%; transform: translateY(-50%);
+    margin: 0; font-size: 3.8vw; line-height: 1.09; z-index: 5;
+  }
+  .car-note > span { display: block; width: max-content; white-space: nowrap; letter-spacing: -.015em; }
+  .car-copy {
+    position: absolute; left: 8.9%; top: 75.9%; transform: translateY(-50%);
+    margin: 0; width: max-content;
+    font-size: 3.7vw; line-height: 1.09; letter-spacing: -.015em;
+    white-space: nowrap; z-index: 5;
+  }
+
+  .hover-glyph:hover { color: var(--hov); }
+
+  /* --- MOBIEL: alles onder elkaar --- */
+  @media (max-width: 760px) {
+    .car-hero, .car-second {
+      height: auto; min-height: max(100svh, 560px);
+      display: flex; flex-direction: column; gap: 3vh;
+      padding: calc(var(--head) - 3.3vw) var(--pad) 8vh;
+    }
+    .car-second { padding-top: 8vh; }
+    .car-photo-wrap { position: relative; left: auto; top: auto; width: 100%; height: 46vh; }
+    .car-hero .car-photo-wrap { order: 1; }
+    .car-title { order: 2; position: relative; left: auto; top: auto; transform: none; }
+    .car-sub { order: 3; position: relative; right: auto; top: auto; transform: none; align-self: flex-end; }
+    .car-note { order: 1; position: relative; left: auto; top: auto; transform: none; }
+    .car-second .car-photo-wrap { order: 2; }
+    .car-copy { order: 3; position: relative; left: auto; top: auto; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skid-canvas { display: none; }
+    .skid-menu { opacity: 0; }
+    .skid-top.is-open .skid-menu { opacity: 1; -webkit-mask-image: none; mask-image: none; }
+    .skid-top.is-open .skid-bar { opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="skid-top" id="top">
+  <button class="skid-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <span class="skid-bar"></span>
+    <span class="skid-bar"></span>
+    <span class="skid-bar"></span>
+  </button>
+  <canvas class="skid-canvas" aria-hidden="true"></canvas>
+  <nav class="skid-menu" id="menu" aria-label="Cars of the week" inert>
+    <a href="../index.html" class="tire-transition">1.</a>
+    <a href="../index.html#car-2">2.</a>
+    <a href="../index.html#car-3">3.</a>
+    <a href="../index.html#car-4">4.</a>
+    <a href="../index.html#car-5">5.</a>
+    <a href="../index.html#car-6">6.</a>
+    <a href="../index.html#car-7">7.</a>
+  </nav>
+</header>
+
+<main>
+  <!-- SS1: bovenaan -->
+  <section class="car-hero">
+    <div class="car-photo-wrap car-photo--1">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-photo="tesla" alt="Tesla Model 3 met friet-wrap">
+    </div>
+    <h1 class="car-title">TESLA</h1>
+    <p class="car-sub">Model: 3 (deepfried)</p>
+  </section>
+
+  <!-- SS2: verschijnt bij scrollen -->
+  <section class="car-second">
+    <p class="car-note"><span>I only dared to take one picture of this... thing</span><span>Someone really paid for this wrap btw</span></p>
+    <div class="car-photo-wrap car-photo--2">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-photo="elon" alt="Elon Musk">
+    </div>
+    <p class="car-copy">Elon Musk approved!!!</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root   = document.documentElement;
+  const header = document.querySelector('.skid-top');
+  const burger = header.querySelector('.skid-burger');
+  const bars   = [...burger.querySelectorAll('.skid-bar')];
+  const menu   = document.getElementById('menu');
+  const cv     = header.querySelector('.skid-canvas');
+  const ctx    = cv.getContext('2d');
+  const tTitle = document.querySelector('.car-title');
+  const tSub   = document.querySelector('.car-sub');
+  const noteSpans = [...document.querySelectorAll('.car-note > span')];
+  const tCopy  = document.querySelector('.car-copy');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const clamp  = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const rng    = seed => () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+
+  function widthAt100(el) {
+    const probe = el.cloneNode(false);
+    probe.textContent = el.textContent;
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.position = 'absolute';
+    probe.style.visibility = 'hidden';
+    probe.style.fontSize = '100px';
+    el.after(probe);
+    const w = probe.getBoundingClientRect().width;
+    probe.remove();
+    return w;
+  }
+  // alle elementen krijgen dezelfde fontgrootte; het breedste past in 'target'
+  function fitGroup(els, target, apply = els) {
+    const w = Math.max(...els.map(widthAt100));
+    if (!w) return;
+    const fs = 100 * target / w;
+    apply.forEach(el => { el.style.fontSize = fs + 'px'; });
+  }
+  function fit() {
+    const vw = root.clientWidth;
+    const pad = parseFloat(getComputedStyle(burger).left);
+    const full = vw - 2 * pad;
+    const narrow = vw <= 760;
+    fitGroup([tTitle],  narrow ? full * .6  : vw * .3405);
+    fitGroup([tSub],    narrow ? full * .6  : vw * .2668);
+    fitGroup(noteSpans, narrow ? full       : vw * .6116);
+    fitGroup([tCopy],   narrow ? full * .7  : vw * .3047);
+    root.style.setProperty('--title-w', full + 'px');
+  }
+
+  function wrapTextCharacters() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.nodeValue.trim() && !node.parentElement.closest('script, style, svg, nav, button')) {
+        textNodes.push(node);
+      }
+    }
+    textNodes.forEach(node => {
+      const fragment = document.createDocumentFragment();
+      for (const character of node.nodeValue) {
+        if (/\s/.test(character)) {
+          fragment.append(document.createTextNode(character));
+        } else {
+          const glyph = document.createElement('span');
+          glyph.className = 'hover-glyph';
+          glyph.textContent = character;
+          fragment.append(glyph);
+        }
+      }
+      node.replaceWith(fragment);
+    });
+  }
+
+  const T_BURN = 300, T_HEAD = 340, T_TAIL_AT = 480, T_TAIL = 330, STAGGER = 14;
+  const TOTAL = T_TAIL_AT + T_TAIL + 2 * STAGGER;
+  const SMOKE_END = T_BURN + 150 + 850;
+  const PATCH = 1.6;
+  let G = null;
+
+  function bakeTrack(i, { W, H, dpr, x0, bh, ys, pitch, xP, X1 }) {
+    const c = document.createElement('canvas');
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    const g = c.getContext('2d');
+    g.scale(dpr, dpr);
+
+    const R = rng(7000 + i * 131);
+    const step = 1.5;
+    const n = Math.ceil((X1 - x0) / step);
+    const A = H * 0.085;
+    const phi = i * 0.55;
+    const ph = [R() * 6.283, R() * 6.283, R() * 6.283];
+    const pts = [];
+    for (let k = 0; k <= n; k++) {
+      const x = x0 + k * step;
+      const u = clamp((x - xP) / (X1 - xP));
+      const y = ys[i] + A * Math.sin(u * Math.PI * 2.4 + phi) * smooth(0, .3, u) + (i - 1) * pitch * .85 * u;
+      let th = bh * PATCH;
+      if (x > xP) {
+        const m = PATCH - .5 * smooth(0, .5, u) - .5 * smooth(.5, 1, u);
+        th = bh * m * (1 + .16 * Math.sin(x * .043 + ph[0]) + .1 * Math.sin(x * .11 + ph[1]));
+      }
+      const rough = smooth(xP, xP + 60, x);
+      const eT = ((R() - .5) * .28 * bh + Math.sin(x * .9 + ph[2]) * .05 * bh) * rough;
+      const eB = (R() - .5) * .28 * bh * rough;
+      pts.push({ x, y, th, u, yt: y - th / 2 + eT, yb: y + th / 2 + eB });
+    }
+
+    g.fillStyle = '#00ff00';
+    g.beginPath();
+    g.moveTo(pts[0].x, pts[0].yt);
+    for (const p of pts) g.lineTo(p.x, p.yt);
+    for (let k = pts.length - 1; k >= 0; k--) g.lineTo(pts[k].x, pts[k].yb);
+    g.closePath();
+    g.fill();
+
+    g.globalCompositeOperation = 'destination-out';
+    const kMin = Math.ceil((xP + 12 - x0) / step);
+    const dens = i === 1 ? 1.5 : 1;
+    for (let s = 0; s < 36 * dens; s++) {
+      const k0 = kMin + Math.floor(R() * (n - kMin));
+      const len = Math.floor((40 + R() * 260) / step);
+      const off = (R() - .5) * .8;
+      g.strokeStyle = `rgba(0,0,0,${(.35 + R() * .5).toFixed(2)})`;
+      g.lineWidth = .5 + R() * .9;
+      g.beginPath();
+      for (let k = k0; k <= Math.min(n, k0 + len); k++) {
+        const p = pts[k];
+        if (k === k0) g.moveTo(p.x, p.y + off * p.th);
+        else g.lineTo(p.x, p.y + off * p.th);
+      }
+      g.stroke();
+    }
+    for (let s = 0; s < 520 * dens; s++) {
+      const k = kMin + Math.floor(R() * (n - kMin));
+      const p = pts[k];
+      if (R() > .25 + .75 * p.u) continue;
+      g.fillStyle = `rgba(0,0,0,${(.5 + R() * .5).toFixed(2)})`;
+      g.fillRect(p.x, p.y + (R() - .5) * p.th * 1.05, 1 + R() * 4, .6 + R() * 1.3);
+    }
+    const xa = xP + (X1 - xP) * .5;
+    const gr = g.createLinearGradient(xa, 0, X1, 0);
+    gr.addColorStop(0, 'rgba(0,0,0,0)');
+    gr.addColorStop(1, 'rgba(0,255,0,.65)');
+    g.fillStyle = gr;
+    g.fillRect(xa, 0, X1 - xa + 4, H);
+    return c;
+  }
+
+  function bake() {
+    const hr = header.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = hr.width, H = hr.height;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const rects = bars.map(b => b.getBoundingClientRect());
+    const x0 = rects[0].left - hr.left;
+    const bw = rects[0].width;
+    const bh = rects[0].height;
+    const ys = rects.map(r => r.top - hr.top + r.height / 2);
+    const pitch = ys[1] - ys[0];
+    const xP = x0 + bw;
+    const X1 = W + 70;
+    const geo = { W, H, dpr, x0, bw, bh, ys, pitch, xP, X1 };
+    G = { ...geo, tex: ys.map((_, i) => bakeTrack(i, geo)) };
+  }
+
+  function stateAt(i, time) {
+    const { x0, xP, X1 } = G;
+    const lt = time - i * STAGGER;
+    const pb = clamp(lt / T_BURN);
+    const ph = clamp((lt - T_BURN) / T_HEAD);
+    const pt = clamp((lt - T_TAIL_AT) / T_TAIL);
+    const creep = 9 * pb * (1 - ph) * (.5 + .5 * Math.sin(lt / 21));
+    const head = xP + creep + (X1 + 20 - xP) * Math.pow(ph, 2.2);
+    const tail = Math.min(x0 + (X1 + 30 - x0) * Math.pow(pt, 1.8), head);
+    const s = 1 / PATCH + (1 - 1 / PATCH) * (1 - Math.pow(1 - pb, 2));
+    const env = smooth(0, .12, pb) * (1 - smooth(0, .35, ph));
+    return { head, tail, s, env };
+  }
+
+  let puffs = [], openStart = 0;
+  function makeSmoke() {
+    const R = rng(4242);
+    puffs = [];
+    for (let k = 0; k < 24; k++) {
+      puffs.push({
+        born: R() * (T_BURN + 150),
+        x: G.xP - G.bw * .35 + R() * G.bw * .7,
+        y: G.ys[1] + (R() - .5) * G.pitch * 2,
+        vx: (R() - .05) * .07,
+        vy: -(.015 + R() * .045),
+        r0: 8 + R() * 10,
+        gr: .02 + R() * .035,
+        life: 450 + R() * 400,
+        a: .09 + R() * .10
+      });
+    }
+  }
+  function drawSmoke(now) {
+    const t = now - openStart;
+    for (const p of puffs) {
+      const age = t - p.born;
+      if (age < 0 || age > p.life) continue;
+      const a = p.a * (1 - age / p.life) * Math.min(1, age / 90);
+      const r = p.r0 + p.gr * age;
+      const x = p.x + p.vx * age, y = p.y + p.vy * age;
+      const gr = ctx.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, `rgba(30,30,30,${a.toFixed(3)})`);
+      gr.addColorStop(1, 'rgba(30,30,30,0)');
+      ctx.fillStyle = gr;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  }
+
+  let time = 0, dir = 0, last = 0, raf = 0, isOpen = false, skidding = false;
+  function render(now) {
+    const { W, H, dpr, ys, tex, x0 } = G;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (dir > 0) drawSmoke(now);
+    let tailMin = Infinity;
+    for (let i = 0; i < 3; i++) {
+      const st = stateAt(i, time);
+      tailMin = Math.min(tailMin, st.tail);
+      const hd = Math.min(st.head, W), tl = Math.min(st.tail, W);
+      if (hd - tl < .5) continue;
+      const jx = (Math.random() - .5) * 2 * 2.4 * st.env;
+      const jy = (Math.random() - .5) * 2 * .9 * st.env;
+      ctx.save();
+      ctx.translate(jx, ys[i] + jy);
+      ctx.scale(1, st.s);
+      ctx.translate(0, -ys[i]);
+      ctx.drawImage(tex[i], tl * dpr, 0, (hd - tl) * dpr, cv.height, tl, 0, hd - tl, H);
+      ctx.restore();
+    }
+    menu.style.setProperty('--rx', Math.max(0, tailMin - x0) + 'px');
+  }
+
+  function loop(now) {
+    const dt = Math.min(48, now - last);
+    last = now;
+    time = clamp(time + dir * dt * (dir > 0 ? 1 : 1.4), 0, TOTAL);
+    if (time > 0 && !skidding) { skidding = true; burger.classList.add('is-skidding'); }
+    render(now);
+    const smoking = dir > 0 && now - openStart < SMOKE_END;
+    if ((dir > 0 && (time < TOTAL || smoking)) || (dir < 0 && time > 0)) {
+      raf = requestAnimationFrame(loop);
+      return;
+    }
+    raf = 0;
+    if (time <= 0) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      burger.classList.remove('is-skidding');
+      skidding = false;
+      menu.style.setProperty('--rx', '0px');
+    }
+  }
+
+  function toggle() {
+    isOpen = !isOpen;
+    burger.setAttribute('aria-expanded', String(isOpen));
+    header.classList.toggle('is-open', isOpen);
+    menu.inert = !isOpen;
+    if (reduce.matches) return;
+    if (!G) bake();
+    dir = isOpen ? 1 : -1;
+    if (isOpen) { openStart = performance.now(); makeSmoke(); }
+    else puffs = [];
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+  }
+
+  burger.addEventListener('click', toggle);
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a.tire-transition')) return;
+    if (e.target.closest('a')) toggle();
+  });
+  document.addEventListener('click', e => { if (isOpen && !header.contains(e.target)) toggle(); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen) {
+      const hadFocus = menu.contains(document.activeElement);
+      toggle();
+      if (hadFocus) burger.focus();
+    }
+  });
+
+  wrapTextCharacters();
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  let rt = 0;
+  addEventListener('resize', () => {
+    cancelAnimationFrame(rt);
+    rt = requestAnimationFrame(() => {
+      fit();
+      if (raf) return;
+      G = null;
+      if (isOpen && !reduce.matches) { bake(); render(performance.now()); }
+    });
+  });
+})();
+</script>
+<script>
+/* Linkt "tesla" en "elon": zoekt zelf de juiste extensie en map (naast de pagina, ../, img/, images/) */
+(() => {
+  const exts = ['jpg','jpeg','png','webp','avif','gif','JPG','JPEG','PNG'];
+  const dirs = ['', '../', 'img/', '../img/', 'images/', '../images/'];
+  document.querySelectorAll('img[data-photo]').forEach(img => {
+    const cands = [];
+    dirs.forEach(d => exts.forEach(e => cands.push(encodeURI(d + img.dataset.photo + '.' + e))));
+    const next = i => {
+      if (i >= cands.length) { console.warn('Foto niet gevonden:', img.dataset.photo); return; }
+      const t = new Image();
+      t.onload = () => { img.src = cands[i]; console.info('Foto gelinkt:', cands[i]); };
+      t.onerror = () => next(i + 1);
+      t.src = cands[i];
+    };
+    next(0);
+  });
+})();
+</script>
+</body>
+</html>
