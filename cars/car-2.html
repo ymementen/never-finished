@@ -86,6 +86,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: var(--ink);
     z-index: 3;
     -webkit-mask-image: linear-gradient(to right, #000 calc(var(--rx) - 36px), transparent var(--rx));
     mask-image: linear-gradient(to right, #000 calc(var(--rx) - 36px), transparent var(--rx));
@@ -93,14 +94,14 @@
   .skid-menu a {
     font-family: var(--font, inherit);
     font-weight: 800;
-    color: var(--menu);
+    color: var(--green);
     text-decoration: none;
     font-size: clamp(18px, 3.6vw, 54px);
     line-height: 1;
     padding: 6px 0;
   }
-  .skid-menu a:hover { color: var(--green); }
-  .skid-menu a:focus-visible { outline: 3px solid var(--menu); outline-offset: 4px; }
+  .skid-menu a:hover { color: var(--magenta); }
+  .skid-menu a:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
 
   /* --- SECTIES --- */
   html { scroll-snap-type: y proximity; }
