@@ -21,7 +21,7 @@
   resize();
   window.addEventListener("resize", resize);
 
-  function drawTireStamp(x, y, angle, trackWidth) {
+  function drawTireStamp(x, y, angle, trackWidth, color) {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
@@ -40,10 +40,10 @@
         const bx = tireCenter - singleTireWidth / 2 + i * (blockW + groove);
         const stagger = (i === 1 || i === 2) ? 6 : 0;
 
-        ctx.fillStyle = "#222222";
+        ctx.fillStyle = color;
         ctx.fillRect(bx - 1, stagger - 1, blockW + 2, blockH + 2);
 
-        ctx.fillStyle = "#000000";
+        ctx.fillStyle = color;
         ctx.fillRect(bx, stagger, blockW, blockH);
       }
     }
@@ -53,7 +53,7 @@
 
   let isRunning = false;
 
-  function startTireTransition(targetUrl) {
+  function startTireTransition(targetUrl, color) {
     if (isRunning) return;
     isRunning = true;
 
@@ -102,7 +102,7 @@
             track.x += Math.sin(track.angle) * stepSize;
             track.y += Math.cos(track.angle) * stepSize;
             track.distance += stepSize;
-            drawTireStamp(track.x, track.y, -track.angle, track.width);
+            drawTireStamp(track.x, track.y, -track.angle, track.width, color);
           }
         }
       }
@@ -110,7 +110,7 @@
       if (active) {
         requestAnimationFrame(animate);
       } else {
-        ctx.fillStyle = "#000000";
+        ctx.fillStyle = color;
         ctx.fillRect(0, 0, w, h);
         window.setTimeout(function () {
           window.location.href = targetUrl;
@@ -130,7 +130,7 @@
     }
 
     event.preventDefault();
-    startTireTransition(link.href);
+    startTireTransition(link.href, link.dataset.transitionColor || "#000000");
   });
 
   window.addEventListener("pageshow", function (event) {
