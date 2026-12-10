@@ -24,6 +24,9 @@
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     background: var(--ink);
     color: var(--magenta);
@@ -243,6 +246,19 @@
     .skid-top.is-open .skid-menu { opacity: 1; -webkit-mask-image: none; mask-image: none; }
     .skid-top.is-open .skid-bar { opacity: 0; }
   }
+  footer {
+    margin-top: auto;
+    padding: 24px var(--pad);
+  }
+  .back-to-index {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #fff;
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .back-to-index:hover { background: #ccc; }
 </style>
 </head>
 
@@ -673,5 +689,8 @@
   });
 })();
 </script>
+<footer>
+  <a class="back-to-index" href="../index.html">Terug naar de index</a>
+</footer>
 </body>
 </html>
