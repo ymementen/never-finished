@@ -144,7 +144,7 @@
     const height = window.innerHeight;
     const maxDistance = Math.hypot(width, height) + 400;
     const totalTracks = Math.ceil(width / 72) + 8;
-    const stampGap = 12;
+    const stampGap = 18;
     const tracks = [];
 
     for (let i = 0; i < totalTracks; i++) {
