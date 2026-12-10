@@ -581,6 +581,26 @@
   }, { threshold: .15 }) : null;
   document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
+  // --- back to top: heel snelle, vloeiende scroll ---
+  const toTop = document.querySelector('.foot a[href="#top"]');
+  if (toTop) toTop.addEventListener('click', e => {
+    e.preventDefault();
+    const y0 = window.scrollY;
+    if (reduce.matches || !y0) { scrollTo(0, 0); return; }
+    const dur = clamp(300 + y0 * .03, 350, 600);
+    const t0 = performance.now();
+    let stop = false;
+    const cancel = () => { stop = true; };
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, cancel, { once: true, passive: true }));
+    (function step(now) {
+      if (stop) return;
+      const p = clamp((now - t0) / dur);
+      const k = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      scrollTo(0, y0 * (1 - k));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  });
+
   wrapTextCharacters();
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
