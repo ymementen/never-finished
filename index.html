@@ -4,35 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ugly // Weird Cars of the Week</title>
+<script>document.documentElement.className='js'</script>
 <script src="transition.js" defer></script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-
 <style>
   :root {
-    --magenta: #ff00ff;
-    --green:   #00ff00;
-    --ink:     #000;
-    --paper:   #fff;
-    --pad:  3.5vw;
-    --bw:   clamp(52px, 8vw, 120px);
-    --head: calc(var(--bw) * .5 + max(14px, 2vw) + 2.5vw);
-    --font: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+    --magenta:#ff00ff; --green:#00ff00; --ink:#000; --paper:#fff;
+    --menu: var(--ink);
+    --pad:3.5vw;
+    --bw:clamp(52px,8vw,120px);
+    --head:calc(var(--bw) * .5 + max(14px,2vw) + 2.5vw);
+    --font:'Archivo','Arial Narrow','Helvetica Neue',Arial,sans-serif;
   }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font);
-    font-weight: 800;
-    font-stretch: 62%;
-    overflow-x: hidden;
-  }
-
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:800;font-stretch:62%;overflow-x:hidden}
+  h1,h2,p,ol{margin:0}
+  a{color:inherit}
+  /* --- MENU (zelfde werking als hoofdpagina, nu groen op magenta) --- */
   .skid-top {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -57,12 +48,8 @@
     z-index: 1;
   }
   .skid-burger::before { content: ""; position: absolute; inset: -14px; }
-  .skid-burger:focus-visible { outline: 3px solid var(--magenta); outline-offset: 8px; }
-  .skid-bar {
-    display: block;
-    height: calc(var(--bw) * .1);
-    background: var(--ink, #000);
-  }
+  .skid-burger:focus-visible { outline: 3px solid var(--menu); outline-offset: 8px; }
+  .skid-bar { display: block; height: calc(var(--bw) * .1); background: var(--menu); }
   .skid-burger.is-skidding .skid-bar { visibility: hidden; }
 
   .skid-canvas {
@@ -73,7 +60,6 @@
     pointer-events: none;
     z-index: 2;
   }
-
   .skid-menu {
     --bw: clamp(52px, 8vw, 120px);
     --rx: 0px;
@@ -93,99 +79,108 @@
   .skid-menu a {
     font-family: var(--font, inherit);
     font-weight: 800;
-    color: var(--ink, #000);
+    color: var(--menu);
     text-decoration: none;
     font-size: clamp(18px, 3.6vw, 54px);
     line-height: 1;
     padding: 6px 0;
   }
-  .skid-menu a:hover { color: var(--magenta, #f0f); }
-  .skid-menu a:focus-visible { outline: 3px solid var(--magenta, #f0f); outline-offset: 4px; }
+  .skid-menu a:hover { color: var(--magenta); }
+  .skid-menu a:focus-visible { outline: 3px solid var(--menu); outline-offset: 4px; }
 
-  .hero {
-    position: relative;
-    padding: var(--head) var(--pad) 0;
-  }
-  .title {
-    margin: 0;
-    line-height: .8;
-    letter-spacing: -.02em;
-    color: var(--magenta);
-  }
-  .line {
-    display: block;
-    width: max-content;
-    white-space: nowrap;
-    font-size: 14vw;
-  }
-  .line--last {
-    position: relative;
-    padding-left: 1.38em;
-  }
-  .juke-photo {
-    padding: 3.5vw var(--pad) 0;
-  }
-  .juke-photo img {
-    display: block;
-    width: 100%;
-    height: 21vw;
-    object-fit: fill;
-  }
-  .wheel {
-    position: absolute;
-    left: .04em;
-    top: .384em;
-    width: 1.3em;
-    height: 1.3em;
-    margin-top: -.65em;
-    font: inherit;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
-  .wheel:focus-visible {
-    outline: 3px solid var(--magenta);
-    outline-offset: 4px;
-  }
-  .wheel img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    animation: spin 2.4s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .hover-glyph:hover { color: var(--ink); }
-  .tag > span .hover-glyph:hover { color: var(--magenta); }
+  
+  /* --- HERO (zoals voorheen) --- */
+  .hero{position:relative;padding:var(--head) var(--pad) 0}
+  .title{line-height:.8;letter-spacing:-.02em;color:var(--magenta)}
+  .line{display:block;width:max-content;white-space:nowrap;font-size:14vw}
+  .line--last{position:relative;padding-left:1.38em}
+  .juke-photo{padding:3.5vw var(--pad) 0}
+  .juke-photo img{display:block;width:100%;height:21vw;object-fit:fill;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .juke-photo a:hover img{transform:scale(1.015) rotate(-.4deg)}
+  .wheel{position:absolute;left:.04em;top:.384em;width:1.3em;height:1.3em;margin-top:-.65em;font:inherit;padding:0;border:0;background:none;cursor:pointer}
+  .wheel:focus-visible{outline:3px solid var(--magenta);outline-offset:4px}
+  .wheel img{display:block;width:100%;height:100%;animation:spin 2.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hover-glyph:hover{color:var(--ink)}
+  .intro{padding:5vw var(--pad) 8vw}
+  .tag{line-height:1.09;letter-spacing:-.015em;color:var(--green)}
+  .tag>span{display:block;width:max-content;white-space:nowrap;background:var(--ink);padding:0 .3em;font-size:5.5vw}
+  .tag>span .hover-glyph:hover{color:var(--magenta)}
 
-  .intro { padding: 5vw var(--pad) 45vh; }
-  .tag { margin: 0; line-height: 1.09; letter-spacing: -.015em; color: var(--green); }
-  .tag > span {
-    display: block;
-    width: max-content;
-    white-space: nowrap;
-    background: var(--ink);
-    padding: 0 .3em;
-    font-size: 5.5vw;
-  }
+  /* --- NIEUW: banden, secties --- */
+  .js .rv{opacity:0;transform:translateY(5vh);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .row.rv{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),background .25s,color .25s,padding-left .35s cubic-bezier(.22,1,.36,1)}
+  .strip{overflow:hidden;white-space:nowrap;padding:1.2vw 0;background:var(--ink);color:var(--green);font-size:6vw;line-height:1}
+  .strip--m{color:var(--magenta)}
+  .strip-track{display:flex;width:max-content;animation:strip 18s linear infinite}
+  .strip--r .strip-track{animation-direction:reverse}
+  .strip-track>span{padding-right:.4em}
+  @keyframes strip{to{transform:translateX(-50%)}}
 
-  @media (prefers-reduced-motion: reduce) {
-    .wheel img { animation: none; }
-    .skid-canvas { display: none; }
-    .skid-menu { opacity: 0; }
-    .skid-top.is-open .skid-menu { opacity: 1; -webkit-mask-image: none; mask-image: none; }
-    .skid-top.is-open .skid-bar { opacity: 0; }
+  .sec{padding:7vw var(--pad)}
+  .sec--ink{background:var(--ink);color:var(--magenta)}
+  .sec--mag{background:var(--magenta);color:var(--green)}
+  .sec--grn{background:var(--green);color:var(--ink)}
+  .sec--ink .hover-glyph:hover{color:var(--green)}
+  .sec--mag .hover-glyph:hover{color:var(--ink)}
+  .sec--grn .hover-glyph:hover{color:var(--magenta)}
+  .big{display:block;width:max-content;white-space:nowrap;line-height:.82;letter-spacing:-.02em;font-size:12vw}
+
+  .lineup{padding:7vw 0 0}
+  .lineup .big{color:var(--magenta);margin:0 0 4vw var(--pad)}
+  .row{display:grid;grid-template-columns:7vw 1fr auto;align-items:baseline;gap:2vw;padding:1.6vw var(--pad);border-top:.4vw solid var(--ink);color:var(--ink);text-decoration:none;transition:background .25s,color .25s,padding-left .35s cubic-bezier(.22,1,.36,1)}
+  .row:last-child{border-bottom:.4vw solid var(--ink)}
+  .row-n{font-size:3vw}
+  .row-name{font-size:9.5vw;line-height:.85;letter-spacing:-.02em;white-space:nowrap}
+  .row-tag{font-size:2.4vw;line-height:1.05;text-align:right;max-width:26vw}
+  a.row:hover{background:var(--bg-h);color:var(--c-h,var(--ink));padding-left:calc(var(--pad) + 3vw)}
+  a.row:hover .hover-glyph:hover{color:var(--magenta)}
+  .row--lock{opacity:.28}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5vw 3vw;margin-top:5vw}
+  .num{display:block;font-size:17vw;line-height:.8;letter-spacing:-.02em;color:var(--green)}
+  .lbl{display:block;font-size:3.2vw;line-height:1.05;margin-top:1.2vw}
+
+  .rules-list{list-style:none;padding:0;margin-top:4vw}
+  .rules-list li{display:grid;grid-template-columns:12vw 1fr;align-items:baseline;border-top:.3vw solid var(--green);padding:1.5vw 0;font-size:4.8vw;line-height:1}
+  .rules-list li:last-child{border-bottom:.3vw solid var(--green)}
+  .rules-list b{color:var(--ink)}
+
+  .send .sm{font-size:3.2vw;line-height:1.1;letter-spacing:-.01em;margin-top:2.5vw;max-width:60vw}
+  .btn{display:inline-block;margin-top:3vw;font-size:9vw;line-height:1;background:var(--ink);color:var(--green);padding:0 .3em;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+  .btn:hover{background:var(--magenta);color:var(--ink);transform:rotate(-1.5deg)}
+  .btn:hover .hover-glyph:hover{color:var(--paper)}
+
+  .foot{display:flex;justify-content:space-between;align-items:baseline;gap:3vw;padding:3.5vw var(--pad);font-size:2.6vw;line-height:1.1}
+  .foot a{color:var(--magenta);text-decoration:none}
+
+  @media (max-width:760px){
+    .row{grid-template-columns:9vw 1fr;gap:1vw 2vw}
+    .row-n{font-size:4.5vw}
+    .row-name{font-size:14vw}
+    .row-tag{grid-column:2;text-align:left;font-size:4.2vw;max-width:none}
+    .lbl{font-size:4.6vw}
+    .rules-list li{grid-template-columns:14vw 1fr;font-size:6.2vw}
+    .send .sm{font-size:4.6vw;max-width:none}
+    .btn{font-size:14vw}
+    .foot{font-size:3.6vw;flex-direction:column}
+    .strip{font-size:9vw}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .wheel img,.strip-track{animation:none}
+    .js .rv{opacity:1;transform:none;transition:none}
+    .skid-canvas{display:none}
+    .skid-menu{opacity:0}
+    .skid-top.is-open .skid-menu{opacity:1;-webkit-mask-image:none;mask-image:none}
+    .skid-top.is-open .skid-bar{opacity:0}
   }
 </style>
 </head>
-
 <body>
-
 <header class="skid-top" id="top">
   <button class="skid-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
-    <span class="skid-bar"></span>
-    <span class="skid-bar"></span>
-    <span class="skid-bar"></span>
+    <span class="skid-bar"></span><span class="skid-bar"></span><span class="skid-bar"></span>
   </button>
   <canvas class="skid-canvas" aria-hidden="true"></canvas>
   <nav class="skid-menu" id="menu" aria-label="Cars of the week" inert>
@@ -215,7 +210,52 @@
   <section class="intro">
     <p class="tag"><span>An ugly ass</span><span>selection of a few cars each week</span></p>
   </section>
+
+  <div class="strip " aria-hidden="true"><div class="strip-track"><span>UGLY // WEIRD // WRONG // WHY // UGLY // WEIRD // WRONG // WHY // </span><span>UGLY // WEIRD // WRONG // WHY // UGLY // WEIRD // WRONG // WHY // </span></div></div>
+
+  <section class="lineup" aria-label="This week's lineup">
+    <h2 class="big rv" data-fit="1">THIS WEEK&rsquo;S LINEUP</h2>
+    <a class="row tire-transition rv" id="car-1" href="cars/car-1.html" data-transition-color="#000000" style="--bg-h:var(--ink);--c-h:var(--paper)"><span class="row-n">01</span><span class="row-name">NISSAN JUKE</span><span class="row-tag">The crossover nobody asked for.</span></a>
+    <a class="row tire-transition rv" id="car-2" href="cars/car-2.html" data-transition-color="#ff00ff" style="--bg-h:var(--magenta)"><span class="row-n">02</span><span class="row-name">MERCEDES</span><span class="row-tag">S63 Brabus V12 Maybach??</span></a>
+    <a class="row tire-transition rv" id="car-3" href="cars/car-3.html" data-transition-color="#00ff00" style="--bg-h:var(--green)"><span class="row-n">03</span><span class="row-name">TESLA</span><span class="row-tag">Model 3, deepfried.</span></a>
+    <div class="row row--lock rv" id="car-4"><span class="row-n">04</span><span class="row-name">????</span><span class="row-tag">Spotted. Not approved yet.</span></div>
+    <div class="row row--lock rv" id="car-5"><span class="row-n">05</span><span class="row-name">????</span><span class="row-tag">Still recovering from the photo.</span></div>
+    <div class="row row--lock rv" id="car-6"><span class="row-n">06</span><span class="row-name">????</span><span class="row-tag">The owner won&rsquo;t answer our calls.</span></div>
+    <div class="row row--lock rv" id="car-7"><span class="row-n">07</span><span class="row-name">????</span><span class="row-tag">Next week. Brace yourself.</span></div>
+  </section>
+
+  <section class="sec sec--ink stats">
+    <h2 class="big rv" data-fit="1">THE NUMBERS</h2>
+    <div class="stat-grid">
+      <div class="stat rv"><span class="num" data-count="11">11</span><span class="lbl">exhaust pipes counted</span></div>
+      <div class="stat rv"><span class="num" data-count="3">3</span><span class="lbl">spoilers that were a mistake</span></div>
+      <div class="stat rv"><span class="num" data-count="1">1</span><span class="lbl">deepfried Tesla</span></div>
+      <div class="stat rv"><span class="num" data-count="0">0</span><span class="lbl">refunds given</span></div>
+    </div>
+  </section>
+
+  <section class="sec sec--mag rules">
+    <h2 class="big rv" data-fit="1">HOUSE RULES</h2>
+    <ol class="rules-list">
+      <li class="rv"><b>01</b><span>It must be street legal. Barely.</span></li>
+      <li class="rv"><b>02</b><span>A real person paid real money.</span></li>
+      <li class="rv"><b>03</b><span>Photos are never edited. Only stretched.</span></li>
+      <li class="rv"><b>04</b><span>No refunds on your eyes.</span></li>
+    </ol>
+  </section>
+
+  <section class="sec sec--grn send" id="send">
+    <h2 class="big rv" data-fit="1">SPOTTED ONE?</h2>
+    <p class="sm rv">Send us the ugliest thing you saw on the road. We&rsquo;ll judge it. Probably mock it.</p>
+    <a class="btn rv" href="mailto:ugly@example.com?subject=Ugly%20car%20spotted">SEND IT &rarr;</a>
+  </section>
+  <div class="strip strip--r strip--m" aria-hidden="true"><div class="strip-track"><span>NO REFUNDS // NO TASTE // NO SHAME // NO REFUNDS // NO TASTE // NO SHAME // </span><span>NO REFUNDS // NO TASTE // NO SHAME // NO REFUNDS // NO TASTE // NO SHAME // </span></div></div>
 </main>
+
+<footer class="foot">
+  <span>New ugly cars every week. Probably.</span>
+  <a href="#top">&uarr; BACK TO TOP</a>
+</footer>
 
 <script>
 (() => {
@@ -226,9 +266,9 @@
   const menu   = document.getElementById('menu');
   const cv     = header.querySelector('.skid-canvas');
   const ctx    = cv.getContext('2d');
-  const title  = document.querySelector('.title');
-  const lines  = [...title.querySelectorAll('.line')];
+  const lines  = [...document.querySelectorAll('.title .line')];
   const tags   = [...document.querySelectorAll('.tag span')];
+  const fits   = [...document.querySelectorAll('[data-fit]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const wheel  = document.querySelector('.wheel');
   const wheelSpin = wheel.querySelector('img').getAnimations()[0];
@@ -251,18 +291,13 @@
       if (progress < 1) rateFrame = requestAnimationFrame(animateWheelRate);
       else rateFrame = 0;
     }
-
     wheel.addEventListener('pointerenter', () => { hovered = true; updateWheelRate(); });
     wheel.addEventListener('pointerleave', () => { hovered = false; updateWheelRate(); });
     wheel.addEventListener('pointerdown', () => { pressed = true; updateWheelRate(); });
     window.addEventListener('pointerup', () => { pressed = false; updateWheelRate(); });
     window.addEventListener('pointercancel', () => { pressed = false; updateWheelRate(); });
-    wheel.addEventListener('keydown', e => {
-      if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { pressed = true; updateWheelRate(); }
-    });
-    wheel.addEventListener('keyup', e => {
-      if (e.key === ' ' || e.key === 'Enter') { pressed = false; updateWheelRate(); }
-    });
+    wheel.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { pressed = true; updateWheelRate(); } });
+    wheel.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { pressed = false; updateWheelRate(); } });
     wheel.addEventListener('blur', () => { pressed = false; updateWheelRate(); });
   }
 
@@ -282,6 +317,7 @@
     fitTo(lines[1], full, fs1 * 1.5);
     fitTo(lines[2], full);
     tags.forEach(t => fitTo(t, full));
+    fits.forEach(el => fitTo(el, full * parseFloat(el.dataset.fit)));
     root.style.setProperty('--title-w', full + 'px');
   }
 
@@ -290,9 +326,8 @@
     const textNodes = [];
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (node.nodeValue.trim() && !node.parentElement.closest('script, style')) textNodes.push(node);
+      if (node.nodeValue.trim() && !node.parentElement.closest('script, style, [data-count]')) textNodes.push(node);
     }
-
     textNodes.forEach(node => {
       const fragment = document.createDocumentFragment();
       for (const character of node.nodeValue) {
@@ -512,9 +547,7 @@
     if (e.target.closest('a.tire-transition')) return;
     if (e.target.closest('a')) toggle();
   });
-  document.addEventListener('click', e => {
-    if (isOpen && !header.contains(e.target) && !e.target.closest('a.tire-transition')) toggle();
-  });
+  document.addEventListener('click', e => { if (isOpen && !header.contains(e.target) && !e.target.closest('a.tire-transition')) toggle(); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && isOpen) {
       const hadFocus = menu.contains(document.activeElement);
@@ -522,6 +555,31 @@
       if (hadFocus) burger.focus();
     }
   });
+
+
+  // --- scroll-reveal + tellers ---
+  function countUp(el) {
+    const n = +el.dataset.count;
+    if (!n) return;
+    const t0 = performance.now();
+    (function step(now) {
+      const p = Math.min(1, (now - t0) / 1200);
+      el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const counters = [...document.querySelectorAll('[data-count]')];
+  if (!reduce.matches) counters.forEach(el => { el.textContent = '0'; });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('in');
+      const num = e.target.querySelector('[data-count]');
+      if (num && !reduce.matches) countUp(num);
+    });
+  }, { threshold: .15 }) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
   wrapTextCharacters();
   fit();
