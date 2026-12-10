@@ -34,6 +34,19 @@
   }
   resize();
 
+  // Canvas leeg en klaar voor de volgende transitie (blijft in de pagina staan)
+  function resetCanvas() {
+    if (isRunning) return;
+    incomingColor = null;
+    if (!canvas.isConnected) document.body.append(canvas);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    canvas.style.transition = "none";
+    canvas.style.opacity = "1";
+  }
+
   function drawTireStamp(x, y, angle, trackWidth, color) {
     const tireWidth = trackWidth * 0.36;
     const axleGap = trackWidth * 0.28;
@@ -116,10 +129,7 @@
     const reveal = () => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         canvas.style.opacity = "0";
-        window.setTimeout(() => {
-          incomingColor = null;
-          canvas.remove();
-        }, 750);
+        window.setTimeout(resetCanvas, 750);   // was: canvas.remove()
       }));
     };
     if (document.readyState === "complete") reveal();
@@ -138,6 +148,10 @@
     isRunning = true;
     targetUrl = url;
     targetColor = color;
+    incomingColor = null;
+    if (!canvas.isConnected) document.body.append(canvas);
+    canvas.style.transition = "none";
+    canvas.style.opacity = "1";
     resize();
 
     const width = window.innerWidth;
@@ -203,13 +217,12 @@
     startTireTransition(link.href, link.dataset.transitionColor || "#000000");
   });
 
+  // Terug-knop (pagina komt uit het geheugen): alles resetten
   window.addEventListener("pageshow", event => {
     if (!event.persisted) return;
     isRunning = false;
     finishing = false;
-    canvas.style.transition = "none";
-    canvas.style.opacity = "1";
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
     document.querySelectorAll(".tire-transition-cover").forEach(cover => cover.remove());
+    resetCanvas();
   });
 })();
