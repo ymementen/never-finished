@@ -247,18 +247,24 @@
     .skid-top.is-open .skid-bar { opacity: 0; }
   }
   footer {
-    margin-top: auto;
-    padding: 24px var(--pad);
+    position: fixed;
+    right: clamp(16px, 3vw, 32px);
+    bottom: clamp(16px, 3vw, 32px);
+    z-index: 1000;
   }
   .back-to-index {
-    display: inline-block;
-    padding: 12px 18px;
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
     background: #fff;
     color: #000;
-    font-weight: 700;
-    text-decoration: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .25);
   }
-  .back-to-index:hover { background: #ccc; }
+  .back-to-index svg { width: 32px; height: 32px; fill: currentColor; }
+  .back-to-index:hover { background: #eee; }
+  .back-to-index:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
 </style>
 </head>
 
@@ -614,10 +620,8 @@
       tailMin = Math.min(tailMin, st.tail);
       const hd = Math.min(st.head, W), tl = Math.min(st.tail, W);
       if (hd - tl < .5) continue;
-      const jx = (Math.random() - .5) * 2 * 2.4 * st.env;
-      const jy = (Math.random() - .5) * 2 * .9 * st.env;
       ctx.save();
-      ctx.translate(jx, ys[i] + jy);
+      ctx.translate(0, ys[i]);
       ctx.scale(1, st.s);
       ctx.translate(0, -ys[i]);
       ctx.drawImage(tex[i], tl * dpr, 0, (hd - tl) * dpr, cv.height, tl, 0, hd - tl, H);
@@ -665,7 +669,9 @@
     if (e.target.closest('a.tire-transition')) return;
     if (e.target.closest('a')) toggle();
   });
-  document.addEventListener('click', e => { if (isOpen && !header.contains(e.target)) toggle(); });
+  document.addEventListener('click', e => {
+    if (isOpen && !header.contains(e.target) && !e.target.closest('a.tire-transition')) toggle();
+  });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && isOpen) {
       const hadFocus = menu.contains(document.activeElement);
@@ -690,7 +696,9 @@
 })();
 </script>
 <footer>
-  <a class="back-to-index" href="../index.html">Terug naar de index</a>
+  <a class="back-to-index tire-transition" href="../index.html" data-transition-color="#ffffff" aria-label="Terug naar de index" title="Terug naar de index">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 0 13h4v9h6v-7h4v7h6v-9h4z"/></svg>
+  </a>
 </footer>
 </body>
 </html>

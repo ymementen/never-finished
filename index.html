@@ -463,10 +463,8 @@
       tailMin = Math.min(tailMin, st.tail);
       const hd = Math.min(st.head, W), tl = Math.min(st.tail, W);
       if (hd - tl < .5) continue;
-      const jx = (Math.random() - .5) * 2 * 2.4 * st.env;
-      const jy = (Math.random() - .5) * 2 * .9 * st.env;
       ctx.save();
-      ctx.translate(jx, ys[i] + jy);
+      ctx.translate(0, ys[i]);
       ctx.scale(1, st.s);
       ctx.translate(0, -ys[i]);
       ctx.drawImage(tex[i], tl * dpr, 0, (hd - tl) * dpr, cv.height, tl, 0, hd - tl, H);
@@ -514,7 +512,9 @@
     if (e.target.closest('a.tire-transition')) return;
     if (e.target.closest('a')) toggle();
   });
-  document.addEventListener('click', e => { if (isOpen && !header.contains(e.target)) toggle(); });
+  document.addEventListener('click', e => {
+    if (isOpen && !header.contains(e.target) && !e.target.closest('a.tire-transition')) toggle();
+  });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && isOpen) {
       const hadFocus = menu.contains(document.activeElement);

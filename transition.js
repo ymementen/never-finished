@@ -23,11 +23,13 @@
   let targetColor = "";
 
   function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (incomingColor) {
       ctx.fillStyle = incomingColor;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
     }
   }
   resize();
@@ -142,20 +144,20 @@
     const height = window.innerHeight;
     const maxDistance = Math.hypot(width, height) + 400;
     const totalTracks = Math.ceil(width / 72) + 8;
-    const stampGap = 18;
+    const stampGap = 12;
     const tracks = [];
 
     for (let i = 0; i < totalTracks; i++) {
       const reverse = i % 2 === 1;
-      const angle = (reverse ? -Math.PI / 4 : Math.PI / 4) + (Math.random() - 0.5) * 0.16;
+      const angle = reverse ? -Math.PI / 4 : Math.PI / 4;
       const offset = (i / totalTracks) * (width + height) - height / 2;
       tracks.push({
         x: reverse ? width + 180 - offset * 0.5 : offset - 180,
         y: -180,
         angle,
-        width: 240 + Math.random() * 40,
-        delay: (i / totalTracks) * 90,
-        duration: 1350 + Math.random() * 80,
+        width: 260,
+        delay: (i / totalTracks) * 100,
+        duration: 1650,
         distance: 0
       });
     }
