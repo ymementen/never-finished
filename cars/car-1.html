@@ -253,18 +253,15 @@
     z-index: 1000;
   }
   .back-to-index {
-    display: grid;
+    display: block;
     width: 64px;
-    height: 64px;
-    place-items: center;
-    background: #fff;
-    color: #000;
-    border-radius: 50%;
-    box-shadow: 0 4px 14px rgb(0 0 0 / .25);
+    aspect-ratio: 467 / 425;
+    background-color: var(--magenta);
+    -webkit-mask: url("../images/home-mask.png") center / contain no-repeat;
+    mask: url("../images/home-mask.png") center / contain no-repeat;
   }
-  .back-to-index svg { width: 32px; height: 32px; fill: currentColor; }
-  .back-to-index:hover { background: #eee; }
-  .back-to-index:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
+  .back-to-index:hover { opacity: .75; }
+  .back-to-index:focus-visible { outline: 3px solid var(--magenta); outline-offset: 6px; }
 </style>
 </head>
 
@@ -696,9 +693,7 @@
 })();
 </script>
 <footer>
-  <a class="back-to-index tire-transition" href="../index.html" data-transition-color="#ffffff" aria-label="Terug naar de index" title="Terug naar de index">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 0 13h4v9h6v-7h4v7h6v-9h4z"/></svg>
-  </a>
+  <a class="back-to-index tire-transition" href="../index.html" data-transition-color="#ffffff" aria-label="Terug naar de index" title="Terug naar de index"></a>
 </footer>
 </body>
 </html>
